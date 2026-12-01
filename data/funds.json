@@ -44,6 +44,11 @@
       "id": "s-1795800000005",
       "name": "Triple net lease",
       "group": "closed"
+    },
+    {
+      "id": "s-1796000000000",
+      "name": "Multi-asset",
+      "group": "closed"
     }
   ],
   "funds": {
@@ -4709,6 +4714,190 @@
             "x": 1.19,
             "live": true
           }
+        ]
+      }
+    ],
+    "s-1796000000000": [
+      {
+        "custom": true,
+        "vehicle": "private",
+        "redactAuto": false,
+        "translated": true,
+        "id": "custom-1796000000000-0",
+        "name": "Partners Group Global Multi-Sector Income Fund",
+        "mgr": {
+          "en": "Partners Group"
+        },
+        "tag": {
+          "en": "Multi-Sector Private Credit · Evergreen",
+          "sc": "多策略私募信贷 · 常青",
+          "tc": "多策略私募信貸 · 常青"
+        },
+        "inception": "2026-09",
+        "isNew": true,
+        "inceptionText": {
+          "en": "1 Sep 2026;<br>evergreen; Partners Group private credit since 2003",
+          "sc": "2026年9月1日；<br>常青结构；Partners Group 私募信贷 2003 年起",
+          "tc": "2026年9月1日；<br>常青結構；Partners Group 私募信貸 2003 年起"
+        },
+        "aum": null,
+        "aumText": {
+          "en": "New fund",
+          "sc": "新发基金",
+          "tc": "新發基金"
+        },
+        "strategy": {
+          "en": "Income-focused private credit across Partners Group's whole platform: senior direct lending 30–60% (core income), credit secondaries 0–30%, royalties 0–30%, liquid loans 0–20% and fund financing 0–10%; the mix shifts with relative value;<br>North America 30–70%, Europe 30–70%, Asia Pacific 0–20%; target fund leverage 1:1 (cap 2:1); fully funded from day one and diversified by sector, region and vintage;<br>Warehouse portfolio of 12 assets (Nov 2025 – Aug 2026): 4 direct loans, 4 credit secondaries, 1 fund financing and 3 royalties;",
+          "sc": "收益导向的私募信贷，覆盖 Partners Group 全平台：优先级直接贷款 30–60% (核心收益)、信贷二级 0–30%、特许权使用费 0–30%、流动性贷款 0–20%、基金融资 0–10%；配置随相对价值调整；<br>北美 30–70%、欧洲 30–70%、亚太 0–20%；目标基金杠杆 1:1 (上限 2:1)；首日即全额投资，按行业、地区及年份分散；<br>仓储组合 12 项资产 (2025 年 11 月 – 2026 年 8 月)：直接贷款 4 项、信贷二级 4 项、基金融资 1 项、特许权使用费 3 项；",
+          "tc": "收益導向的私募信貸，涵蓋 Partners Group 全平台：優先級直接貸款 30–60% (核心收益)、信貸二級 0–30%、特許權使用費 0–30%、流動性貸款 0–20%、基金融資 0–10%；配置隨相對價值調整；<br>北美 30–70%、歐洲 30–70%、亞太 0–20%；目標基金槓桿 1:1 (上限 2:1)；首日即全額投資，按行業、地區及年份分散；<br>倉儲組合 12 項資產 (2025 年 11 月 – 2026 年 8 月)：直接貸款 4 項、信貸二級 4 項、基金融資 1 項、特許權使用費 3 項；"
+        },
+        "hist": [],
+        "perf": [],
+        "perfNotes": {
+          "en": [
+            "Target net return 9–12%, target net yield 8–11% (at 1:1 leverage)",
+            "Direct lending since 2003 (>700 investments, >$45bn): unlevered gross return 8.2% since inception, 7.7% 1-yr, 9.4% 3-yr, 7.5% 5-yr",
+            "Credit secondaries: 13% gross IRR over 5 years",
+            "Royalties: 14% gross IRR since inception (first deal 2019); fund financing: 12% gross IRR since inception (first deal 2023)",
+            "Broadly syndicated loans (since 2017): 6.1% a year gross vs 5.6% for the loan index",
+            "Platform figures as of 2026/6/30, gross of Partners Group fees; the fund has no returns of its own yet"
+          ],
+          "sc": [
+            "目标净回报 9–12%，目标净收益率 8–11% (1:1 杠杆)",
+            "直接贷款 2003 年起 (700+ 项投资，$45bn+)：无杠杆毛回报 成立以来 8.2%、1 年 7.7%、3 年 9.4%、5 年 7.5%",
+            "信贷二级：5 年毛 IRR 13%",
+            "特许权使用费：成立以来毛 IRR 14% (首笔 2019 年)；基金融资：成立以来毛 IRR 12% (首笔 2023 年)",
+            "广泛银团贷款 (2017 年起)：年化毛回报 6.1%，贷款指数 5.6%",
+            "平台数据截至 2026/6/30，未扣 Partners Group 费用；本基金尚无自身业绩"
+          ],
+          "tc": [
+            "目標淨回報 9–12%，目標淨收益率 8–11% (1:1 槓桿)",
+            "直接貸款 2003 年起 (700+ 項投資，$45bn+)：無槓桿毛回報 成立以來 8.2%、1 年 7.7%、3 年 9.4%、5 年 7.5%",
+            "信貸二級：5 年毛 IRR 13%",
+            "特許權使用費：成立以來毛 IRR 14% (首筆 2019 年)；基金融資：成立以來毛 IRR 12% (首筆 2023 年)",
+            "廣泛銀團貸款 (2017 年起)：年化毛回報 6.1%，貸款指數 5.6%",
+            "平台數據截至 2026/6/30，未扣 Partners Group 費用；本基金尚無自身績效"
+          ]
+        },
+        "target": {
+          "en": "9–12% net",
+          "sc": "净 9–12%",
+          "tc": "淨 9–12%"
+        },
+        "ddLabel": {
+          "en": "Loss Rate",
+          "sc": "损失率",
+          "tc": "損失率"
+        },
+        "ddRaw": {
+          "en": "Direct lending annual default rate 0.13%, annual loss rate 0.08% (fully realized investments, platform)",
+          "sc": "直接贷款年化违约率 0.13%，年化损失率 0.08% (已全部实现的投资，平台口径)",
+          "tc": "直接貸款年化違約率 0.13%，年化損失率 0.08% (已全部實現的投資，平台口徑)"
+        },
+        "liq": {
+          "en": "Quarterly, 5% gate",
+          "sc": "每季度，5% 闸门",
+          "tc": "每季度，5% 閘門"
+        },
+        "liqFull": {
+          "en": "Evergreen; monthly subscriptions at NAV; quarterly repurchases at NAV with 45 business days' notice, capped at 5% of fund NAV a quarter (excess requests are cut pro rata and do not carry forward);<br>Repurchase fee up to 5% of NAV, plus an early repurchase fee of up to 5% within 12 months of issue; subscription fee up to 5% (all may be waived);<br>Performance fee 10% over a 6% annual hurdle, 100% catch-up, high-water mark; USD distributing and accumulating classes",
+          "sc": "常青结构；每月按 NAV 认购；每季度按 NAV 回购，须提前 45 个工作日申请，每季上限为基金 NAV 的 5% (超额申请按比例削减，不顺延)；<br>回购费最高 5% NAV，发行后 12 个月内另收最高 5% 提前回购费；认购费最高 5% (均可豁免)；<br>业绩报酬 10%，年化门槛 6%，100% catch-up，设高水位；美元派息及累积份额",
+          "tc": "常青結構；每月按 NAV 認購；每季度按 NAV 回購，須提前 45 個工作日申請，每季上限為基金 NAV 的 5% (超額申請按比例削減，不順延)；<br>回購費最高 5% NAV，發行後 12 個月內另收最高 5% 提前回購費；認購費最高 5% (均可豁免)；<br>業績報酬 10%，年化門檻 6%，100% catch-up，設高水位；美元派息及累積份額"
+        },
+        "classes": {
+          "en": {
+            "head": [
+              "Class",
+              "Management Fee",
+              "Minimum Initial",
+              "Minimum Additional"
+            ],
+            "rows": [
+              [
+                "I",
+                "1.25%",
+                "$1M",
+                "$100K"
+              ],
+              [
+                "PC",
+                "1.25%",
+                "$10K",
+                "$1K"
+              ],
+              [
+                "PR",
+                "1.95%",
+                "$10K",
+                "$1K"
+              ]
+            ]
+          },
+          "sc": {
+            "head": [
+              "份额类别",
+              "管理费",
+              "最低首次认购",
+              "最低追加认购"
+            ],
+            "rows": [
+              [
+                "I",
+                "1.25%",
+                "$1M",
+                "$100K"
+              ],
+              [
+                "PC",
+                "1.25%",
+                "$10K",
+                "$1K"
+              ],
+              [
+                "PR",
+                "1.95%",
+                "$10K",
+                "$1K"
+              ]
+            ]
+          },
+          "tc": {
+            "head": [
+              "份額類別",
+              "管理費",
+              "最低首次認購",
+              "最低追加認購"
+            ],
+            "rows": [
+              [
+                "I",
+                "1.25%",
+                "$1M",
+                "$100K"
+              ],
+              [
+                "PC",
+                "1.25%",
+                "$10K",
+                "$1K"
+              ],
+              [
+                "PR",
+                "1.95%",
+                "$10K",
+                "$1K"
+              ]
+            ]
+          }
+        },
+        "classesKeepText": true,
+        "note": {
+          "en": "Source: Partners Group Global Multi-Sector Income Fund presentation (Sep 2026) — strategy and targets p14, platform track record p12 (as of 2026/6/30; gross of Partners Group fees, model performance), warehouse portfolio p22, terms p24–25. Vehicle: Partners Group Global Multi-Sector Income Fund C-I, L.P. (Cayman Islands).",
+          "sc": "来源: Partners Group Global Multi-Sector Income Fund 介绍材料 (2026 年 9 月)——策略及目标 p14，平台业绩 p12 (截至 2026/6/30；未扣 Partners Group 费用，模型业绩)，仓储组合 p22，条款 p24–25。投资载体：Partners Group Global Multi-Sector Income Fund C-I, L.P. (开曼群岛)。",
+          "tc": "來源: Partners Group Global Multi-Sector Income Fund 介紹材料 (2026 年 9 月)——策略及目標 p14，平台績效 p12 (截至 2026/6/30；未扣 Partners Group 費用，模型績效)，倉儲組合 p22，條款 p24–25。投資載體：Partners Group Global Multi-Sector Income Fund C-I, L.P. (開曼群島)。"
+        },
+        "redact": [
+          "Partners Group"
         ]
       }
     ]
