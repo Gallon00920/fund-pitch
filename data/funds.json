@@ -3015,129 +3015,6 @@
         ]
       },
       {
-        "id": "custom-1795800000000-1",
-        "custom": true,
-        "vehicle": "private",
-        "hist": [],
-        "perf": [],
-        "redactAuto": false,
-        "translated": true,
-        "name": "Oaktree Special Situations Fund IV",
-        "mgr": {
-          "en": "Oaktree"
-        },
-        "tag": {
-          "en": "Special Situations · Control-Oriented · 10-Year Drawdown",
-          "sc": "特殊机会 · 控制型 · 10 年期 Drawdown",
-          "tc": "特殊機會 · 控制型 · 10 年期 Drawdown"
-        },
-        "inception": null,
-        "isNew": true,
-        "inceptionText": {
-          "en": "New fund;<br>Special Situations funds since 2014; current team leading since 2016",
-          "sc": "新发基金；<br>Special Situations 系列 2014 年起；现任团队 2016 年起主导",
-          "tc": "新發基金；<br>Special Situations 系列 2014 年起；現任團隊 2016 年起主導"
-        },
-        "aum": 4.5,
-        "aumText": {
-          "en": "$4.5bn",
-          "sc": "$4.5bn",
-          "tc": "$4.5bn"
-        },
-        "strategy": {
-          "en": "Concentrated, control-oriented middle-market portfolio (EBITDA $15–100M+): 15–20 core investments across Structured Equity, Direct Equity and Distressed Debt;<br>Rescue financings, restructurings, partial monetizations and discounted debt bought to gain control; North America >80%, Australia <20%; aims for private-equity returns with credit-like risk, no fund leverage;",
-          "sc": "集中、控制型的中型企业组合 (EBITDA $15–100M+)：15–20 个核心投资，涵盖结构化股权、直接股权及困境债务；<br>救援融资、重组、部分变现，及折价买入债务以取得控制权；北美 >80%、澳洲 <20%；以类信用风险追求 PE 级回报，基金不加杠杆；",
-          "tc": "集中、控制型的中型企業組合 (EBITDA $15–100M+)：15–20 個核心投資，涵蓋結構化股權、直接股權及困境債務；<br>救援融資、重組、部分變現，及折價買入債務以取得控制權；北美 >80%、澳洲 <20%；以類信用風險追求 PE 級回報，基金不加槓桿；"
-        },
-        "perfNotes": {
-          "en": [
-            "Fund targets net IRR 17–24% and net MOC 1.8–2.2x, without leverage",
-            "SSF III (2022): net IRR 21.8% / 1.3x, 33% distributed",
-            "SSF II (2018): 26.7% / 1.9x, 100% distributed",
-            "SSF I / Principal Fund VI (2014): −0.9% / 0.9x",
-            "Principal V Continuation Fund (2019): 15.6% / 1.5x",
-            "All active funds 2014–2022: net IRR 15.6% / 1.5x (pro forma 15.1% / 1.4x); IRRs include a subscription line"
-          ],
-          "sc": [
-            "基金目标净 IRR 17–24%、净 MOC 1.8–2.2x，不使用杠杆",
-            "SSF III (2022)：净 IRR 21.8% / 1.3x，已分配 33%",
-            "SSF II (2018)：26.7% / 1.9x，已分配 100%",
-            "SSF I / Principal Fund VI (2014)：−0.9% / 0.9x",
-            "Principal V Continuation Fund (2019)：15.6% / 1.5x",
-            "全部在管基金 2014–2022：净 IRR 15.6% / 1.5x (pro forma 15.1% / 1.4x)；IRR 含认购信贷额度影响"
-          ],
-          "tc": [
-            "基金目標淨 IRR 17–24%、淨 MOC 1.8–2.2x，不使用槓桿",
-            "SSF III (2022)：淨 IRR 21.8% / 1.3x，已分配 33%",
-            "SSF II (2018)：26.7% / 1.9x，已分配 100%",
-            "SSF I / Principal Fund VI (2014)：−0.9% / 0.9x",
-            "Principal V Continuation Fund (2019)：15.6% / 1.5x",
-            "全部在管基金 2014–2022：淨 IRR 15.6% / 1.5x (pro forma 15.1% / 1.4x)；IRR 含認購信貸額度影響"
-          ]
-        },
-        "target": {
-          "en": "17–24% net",
-          "sc": "净 17–24%",
-          "tc": "淨 17–24%"
-        },
-        "ddLabel": {
-          "en": "Loss Ratio",
-          "sc": "损失比率",
-          "tc": "損失比率"
-        },
-        "ddRaw": {
-          "en": "Realized loss ratio: SSF III 0.0%, SSF II 1.5%, Principal V CF 1.3%, SSF I 9.4%",
-          "sc": "已实现损失比率：SSF III 0.0%，SSF II 1.5%，Principal V CF 1.3%，SSF I 9.4%",
-          "tc": "已實現損失比率：SSF III 0.0%，SSF II 1.5%，Principal V CF 1.3%，SSF I 9.4%"
-        },
-        "liq": {
-          "en": "Closed-end: 10-year term",
-          "sc": "封闭式：期限 10 年",
-          "tc": "封閉式：存續期 10 年"
-        },
-        "liqFull": {
-          "en": "Closed-end: 10 years from the start of the investment period (extendable); 5-year investment period;<br>Management fee on invested capital 1.60% for commitments under $150M; carry 20% over an 8% preferred return, 80/20 catch-up; ancillary fees fully offset the management fee; minimum $10M",
-          "sc": "封闭式：自投资期开始起 10 年 (可延展)；投资期 5 年；<br>管理费按已投资本，承诺 $150M 以下为 1.60%；业绩报酬 20%，门槛回报 8%，80/20 catch-up；附带费用全额抵减管理费；最低认购 $10M",
-          "tc": "封閉式：自投資期開始起 10 年 (可延長)；投資期 5 年；<br>管理費按已投資本，承諾 $150M 以下為 1.60%；業績報酬 20%，門檻回報 8%，80/20 catch-up；附帶費用全額抵減管理費；最低認購 $10M"
-        },
-        "note": {
-          "en": "Source: Oaktree Special Situations Fund IV deck (as of 2026/3/31): strategy overview p9, active funds performance p20, key terms p39, full track record p54. Fee rates for commitments from $150M up are left out.",
-          "sc": "来源: Oaktree Special Situations Fund IV deck (截至 2026/3/31)——策略概览 p9，在管基金业绩 p20，主要条款 p39，完整业绩 p54。$150M 及以上承诺额的费率未列出。",
-          "tc": "來源: Oaktree Special Situations Fund IV deck (截至 2026/3/31)——策略概覽 p9，在管基金績效 p20，主要條款 p39，完整績效 p54。$150M 及以上承諾額的費率未列出。"
-        },
-        "redact": [
-          "Oaktree",
-          "SSF"
-        ],
-        "vintages": [
-          {
-            "n": "SSF I / Principal VI",
-            "y": "2014",
-            "irr": -0.9,
-            "x": 0.9
-          },
-          {
-            "n": "SSF II",
-            "y": "2018",
-            "irr": 26.7,
-            "x": 1.9
-          },
-          {
-            "n": "Principal V CF",
-            "y": "2019",
-            "irr": 15.6,
-            "x": 1.5
-          },
-          {
-            "n": "SSF III",
-            "y": "2022",
-            "irr": 21.8,
-            "x": 1.3,
-            "live": true
-          }
-        ]
-      },
-      {
         "id": "custom-1795800000000-2",
         "custom": true,
         "vehicle": "private",
@@ -3628,6 +3505,129 @@
             "n": "GSS II",
             "y": "2022",
             "irr": 12.9,
+            "x": 1.3,
+            "live": true
+          }
+        ]
+      },
+      {
+        "id": "custom-1795800000000-1",
+        "custom": true,
+        "vehicle": "private",
+        "hist": [],
+        "perf": [],
+        "redactAuto": false,
+        "translated": true,
+        "name": "Oaktree Special Situations Fund IV",
+        "mgr": {
+          "en": "Oaktree"
+        },
+        "tag": {
+          "en": "Special Situations · Control-Oriented · 10-Year Drawdown",
+          "sc": "特殊机会 · 控制型 · 10 年期 Drawdown",
+          "tc": "特殊機會 · 控制型 · 10 年期 Drawdown"
+        },
+        "inception": null,
+        "isNew": true,
+        "inceptionText": {
+          "en": "New fund;Special Situations funds since 2014; current team leading since 2016",
+          "sc": "新发基金；<br>Special Situations 系列 2014 年起；现任团队 2016 年起主导",
+          "tc": "新發基金；<br>Special Situations 系列 2014 年起；現任團隊 2016 年起主導"
+        },
+        "aum": 4.5,
+        "aumText": {
+          "en": "$4.5bn",
+          "sc": "$4.5bn",
+          "tc": "$4.5bn"
+        },
+        "strategy": {
+          "en": "Concentrated, control-oriented middle-market portfolio (EBITDA $15–100M+): 15–20 core investments across Structured Equity, Direct Equity and Distressed Debt;<br>Rescue financings, restructurings, partial monetizations and discounted debt bought to gain control; North America &gt;80%, Australia &lt;20%; aims for private-equity returns with credit-like risk, no fund leverage;",
+          "sc": "集中、控制型的中型企业组合 (EBITDA $15–100M+)：15–20 个核心投资，涵盖结构化股权、直接股权及困境债务；<br>救援融资、重组、部分变现，及折价买入债务以取得控制权；北美 >80%、澳洲 <20%；以类信用风险追求 PE 级回报，基金不加杠杆；",
+          "tc": "集中、控制型的中型企業組合 (EBITDA $15–100M+)：15–20 個核心投資，涵蓋結構化股權、直接股權及困境債務；<br>救援融資、重組、部分變現，及折價買入債務以取得控制權；北美 >80%、澳洲 <20%；以類信用風險追求 PE 級回報，基金不加槓桿；"
+        },
+        "perfNotes": {
+          "en": [
+            "Fund targets net IRR 17–24% and net MOC 1.8–2.2x, without leverage",
+            "SSF III (2022): net IRR 21.8% / 1.3x, 33% distributed",
+            "SSF II (2018): 26.7% / 1.9x, 100% distributed",
+            "SSF I / Principal Fund VI (2014): −0.9% / 0.9x",
+            "Principal V Continuation Fund (2019): 15.6% / 1.5x",
+            "All active funds 2014–2022: net IRR 15.6% / 1.5x (pro forma 15.1% / 1.4x); IRRs include a subscription line"
+          ],
+          "sc": [
+            "基金目标净 IRR 17–24%、净 MOC 1.8–2.2x，不使用杠杆",
+            "SSF III (2022)：净 IRR 21.8% / 1.3x，已分配 33%",
+            "SSF II (2018)：26.7% / 1.9x，已分配 100%",
+            "SSF I / Principal Fund VI (2014)：−0.9% / 0.9x",
+            "Principal V Continuation Fund (2019)：15.6% / 1.5x",
+            "全部在管基金 2014–2022：净 IRR 15.6% / 1.5x (pro forma 15.1% / 1.4x)；IRR 含认购信贷额度影响"
+          ],
+          "tc": [
+            "基金目標淨 IRR 17–24%、淨 MOC 1.8–2.2x，不使用槓桿",
+            "SSF III (2022)：淨 IRR 21.8% / 1.3x，已分配 33%",
+            "SSF II (2018)：26.7% / 1.9x，已分配 100%",
+            "SSF I / Principal Fund VI (2014)：−0.9% / 0.9x",
+            "Principal V Continuation Fund (2019)：15.6% / 1.5x",
+            "全部在管基金 2014–2022：淨 IRR 15.6% / 1.5x (pro forma 15.1% / 1.4x)；IRR 含認購信貸額度影響"
+          ]
+        },
+        "target": {
+          "en": "17–24% net",
+          "sc": "净 17–24%",
+          "tc": "淨 17–24%"
+        },
+        "ddLabel": {
+          "en": "Loss Ratio",
+          "sc": "损失比率",
+          "tc": "損失比率"
+        },
+        "ddRaw": {
+          "en": "Realized loss ratio: SSF III 0.0%, SSF II 1.5%, Principal V CF 1.3%, SSF I 9.4%",
+          "sc": "已实现损失比率：SSF III 0.0%，SSF II 1.5%，Principal V CF 1.3%，SSF I 9.4%",
+          "tc": "已實現損失比率：SSF III 0.0%，SSF II 1.5%，Principal V CF 1.3%，SSF I 9.4%"
+        },
+        "liq": {
+          "en": "Closed-end: 10-year term",
+          "sc": "封闭式：期限 10 年",
+          "tc": "封閉式：存續期 10 年"
+        },
+        "liqFull": {
+          "en": "Closed-end: 10 years from the start of the investment period (extendable); 5-year investment period;<br>Management fee on invested capital 1.60% for commitments under $150M; carry 20% over an 8% preferred return, 80/20 catch-up; ancillary fees fully offset the management fee; minimum $10M",
+          "sc": "封闭式：自投资期开始起 10 年 (可延展)；投资期 5 年；<br>管理费按已投资本，承诺 $150M 以下为 1.60%；业绩报酬 20%，门槛回报 8%，80/20 catch-up；附带费用全额抵减管理费；最低认购 $10M",
+          "tc": "封閉式：自投資期開始起 10 年 (可延長)；投資期 5 年；<br>管理費按已投資本，承諾 $150M 以下為 1.60%；業績報酬 20%，門檻回報 8%，80/20 catch-up；附帶費用全額抵減管理費；最低認購 $10M"
+        },
+        "note": {
+          "en": "Source: Oaktree Special Situations Fund IV deck (as of 2026/3/31): strategy overview p9, active funds performance p20, key terms p39, full track record p54. Fee rates for commitments from $150M up are left out.",
+          "sc": "来源: Oaktree Special Situations Fund IV deck (截至 2026/3/31)——策略概览 p9，在管基金业绩 p20，主要条款 p39，完整业绩 p54。$150M 及以上承诺额的费率未列出。",
+          "tc": "來源: Oaktree Special Situations Fund IV deck (截至 2026/3/31)——策略概覽 p9，在管基金績效 p20，主要條款 p39，完整績效 p54。$150M 及以上承諾額的費率未列出。"
+        },
+        "redact": [
+          "Oaktree",
+          "SSF"
+        ],
+        "vintages": [
+          {
+            "n": "SSF I / Principal VI",
+            "y": "2014",
+            "irr": -0.9,
+            "x": 0.9
+          },
+          {
+            "n": "SSF II",
+            "y": "2018",
+            "irr": 26.7,
+            "x": 1.9
+          },
+          {
+            "n": "Principal V CF",
+            "y": "2019",
+            "irr": 15.6,
+            "x": 1.5
+          },
+          {
+            "n": "SSF III",
+            "y": "2022",
+            "irr": 21.8,
             "x": 1.3,
             "live": true
           }
