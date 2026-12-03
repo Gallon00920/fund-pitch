@@ -961,7 +961,7 @@
         "inception": "2024-08",
         "isNew": false,
         "inceptionText": {
-          "en": "Aug 2024 (first close Q2 2024);evergreen; asset-based credit strategy since 2010",
+          "en": "Aug 2024 (first close Q2 2024);<br>evergreen; asset-based credit strategy since 2010",
           "sc": "2024年8月 (首次关账 2024 Q2)；<br>常青结构；资产支持信贷策略 2010 年起",
           "tc": "2024年8月 (首次關帳 2024 Q2)；<br>常青結構；資產支持信貸策略 2010 年起"
         },
@@ -6538,5 +6538,6 @@
     "custom-1795900000000-2",
     "b-liquid-0",
     "b-illiquid-0"
-  ]
+  ],
+  "mock": []
 }
