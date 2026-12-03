@@ -639,3 +639,50 @@ nav{animation:navdrop .9s cubic-bezier(.22,.8,.2,1) both}
 .vint-tbl th+th,.vint-tbl td+td{padding-left:12px}
 .bars.vint{justify-content:space-around}
 .bars.vint .bar{flex:0 1 44px}                                   /* two or three earlier funds: slim bars, not wide blocks */
+
+/* ---------- mock portfolio (admins only; js/mock.js) ---------- */
+.tool.mk.on{background:#fff;border-color:#fff;color:var(--navy)}
+section.mock{padding:96px 0 110px;background:#fff;border-top:1px solid var(--line)}
+section.mock[hidden]{display:none}
+.mock .sec-head h2{white-space:normal}
+.mk-empty{padding:34px;border:1.5px dashed #c3c8d6;color:var(--muted);text-align:center;font-size:14px;line-height:1.7}
+.mk-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin-bottom:28px}
+.mk-kpis>div{padding:20px 22px;border-left:1px solid var(--line);min-width:0}
+.mk-kpis>div:first-child{border-left:0}
+.mk-kpis span{display:block;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.mk-kpis b{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,28px);font-weight:600;color:var(--navy);margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk-kpis small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.mk-kpis b.pos,.mk-tbl td.pos{color:var(--pos)}
+.mk-kpis b.neg,.mk-tbl td.neg{color:var(--neg)}
+.mk-chart{margin:0 0 30px;padding:18px 20px 8px;border:1px solid var(--line)}
+.mk-chart figcaption{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:6px}
+.mk-chart figcaption b{font-size:13px;color:var(--navy);font-weight:600;margin-right:auto}
+.mk-chart figcaption i{display:inline-block;width:16px;height:0;border-top:2px solid var(--navy);vertical-align:middle;margin-right:6px}
+.mk-chart figcaption i.c{border-top:2px dashed var(--gold)}
+.mk-chart svg{display:block;width:100%;height:auto}
+.mk-chart text{font-size:11px;fill:#8a91a8;font-family:var(--sans)}
+.mk-chart .grid{stroke:#eceef4}
+.mk-chart path{fill:none;stroke-width:2;stroke-linejoin:round}
+.mk-chart path.value{stroke:var(--navy)}
+.mk-chart path.called{stroke:var(--gold);stroke-dasharray:5 4}
+.mk-scroll{overflow-x:auto;border:1px solid var(--line)}
+.mk-tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.mk-tbl th{font-weight:500;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:right;padding:12px 10px;border-bottom:1px solid var(--navy);white-space:nowrap;background:#fafbfd}
+.mk-tbl td{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--ink)}
+.mk-tbl tr:last-child td{border-bottom:0}
+.mk-tbl th:first-child,.mk-tbl td:first-child{text-align:left;padding-left:16px}
+.mk-tbl td.mk-name{white-space:normal;min-width:240px;max-width:340px}
+.mk-tbl td.mk-name b{display:block;color:var(--navy);font-weight:600;line-height:1.35}
+.mk-tbl td.mk-name small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.mk-tbl input,.mk-tbl select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid #cfd3df;background:#fff;color:var(--ink);outline:none}
+.mk-tbl input:focus,.mk-tbl select:focus{border-color:var(--navy)}
+.mk-tbl input[type=number]{width:84px;text-align:right}
+.mk-tbl input[type=month]{width:140px}
+.mk-tbl td.mk-thru.wait{color:var(--muted);font-style:italic}
+.mk-del{width:28px;height:28px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;transition:.2s}
+.mk-del:hover{border-color:var(--neg);color:var(--neg)}
+.mk-note{font-size:12px;line-height:1.7;color:var(--muted);margin-top:16px;max-width:900px}
+@media (max-width:820px){.mk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mk-kpis>div:nth-child(3){border-left:0}.mk-kpis>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:680px){section.mock{padding:70px 0 80px}.mk-kpis>div{padding:16px}}
+.mk-tbl th.mk-set,.mk-tbl td.mk-set{border-left:1px solid var(--line);padding-left:14px}
+.mk-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

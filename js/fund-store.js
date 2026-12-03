@@ -12,6 +12,8 @@
      names       { built-in strategy id: name }      built-in strategies admins renamed
      stats       [ "130+", "40+", "9" ]      the three cover-page numbers, once an admin has edited them
      featured    [ fundId, ... ]             top picks: funds admins marked with a star
+     mock        [ { id, amount, perYear, years, start } ]   the admins' mock portfolio (js/mock.js): per fund, the total
+                                             amount to call in $M, calls per year, over how many years, first call month
    This file only holds that state in memory and rebuilds the live FUNDS list from it.
    Loading and saving the file is done by js/repo.js, which is told about every change through onChange(). */
 const FundStore = (() => {
@@ -27,7 +29,20 @@ const FundStore = (() => {
   LISTED.forEach(s => { FUNDS[s] = FUNDS[s].filter(f => !(f.home && f.home !== s && FUNDS[f.home] && FUNDS[f.home].push(f))); });
   const ORIGINAL = clone(Object.fromEntries(BUILT_IN.map(s => [s, FUNDS[s]])));                      // pristine copy to rebuild from
 
-  const empty = () => ({ strategies: [], funds: {}, hidden: [], overrides: {}, order: {}, removed: [], names: {}, featured: [] });
+  /* one mock-portfolio holding, with every field checked: calls per year divides twelve so calls fall on whole months */
+  const MOCK_PER_YEAR = [1, 2, 3, 4, 6, 12];
+  const cleanMock = h => {
+    if (!h || typeof h.id !== "string" || !h.id) return null;
+    const amount = Number(h.amount), perYear = Number(h.perYear), years = Number(h.years);
+    return {
+      id: h.id,
+      amount: amount > 0 && amount < 1e6 ? Math.round(amount * 1000) / 1000 : 10,
+      perYear: MOCK_PER_YEAR.includes(perYear) ? perYear : 4,
+      years: Number.isInteger(years) && years >= 1 && years <= 10 ? years : 1,
+      start: /^(19|20)\d{2}-(0[1-9]|1[0-2])$/.test(h.start) ? h.start : null
+    };
+  };
+  const empty = () => ({ strategies: [], funds: {}, hidden: [], overrides: {}, order: {}, removed: [], names: {}, featured: [], mock: [] });
   const normalise = s => ({
     strategies: Array.isArray(s && s.strategies) ? s.strategies : [],
     funds: s && s.funds && typeof s.funds === "object" ? s.funds : {},
@@ -37,7 +52,8 @@ const FundStore = (() => {
     removed: Array.isArray(s && s.removed) ? s.removed.filter(id => BUILT_IN.includes(id)) : [],
     names: Object.fromEntries(BUILT_IN.filter(id => s && s.names && typeof s.names[id] === "string" && s.names[id]).map(id => [id, s.names[id].slice(0, 200)])),
     stats: Array.isArray(s && s.stats) && s.stats.length === 3 ? s.stats.map(x => String(x).slice(0, 12)) : null,
-    featured: Array.isArray(s && s.featured) ? [...new Set(s.featured.map(String))] : []
+    featured: Array.isArray(s && s.featured) ? [...new Set(s.featured.map(String))] : [],
+    mock: Array.isArray(s && s.mock) ? s.mock.map(cleanMock).filter(Boolean).filter((h, i, all) => all.findIndex(x => x.id === h.id) === i) : []
   });
   let state = empty();
   let listener = () => {};
@@ -162,6 +178,35 @@ const FundStore = (() => {
     /** Ids of the top picks that are on the site. */
     featured: () => state.featured.filter(id => locate(id)),
     isFeatured: id => state.featured.includes(id),
+
+    /* ---- mock portfolio (admins only) ---- */
+    MOCK_PER_YEAR,
+    /** The holdings whose fund still exists, in the order they were added (copies). */
+    mock: () => clone(state.mock.filter(h => locate(h.id))),
+    inMock: id => state.mock.some(h => h.id === id),
+    /** Adds a fund with the default plan: $10M called quarterly over one year, first call on `start` ("YYYY-MM"). */
+    addMock(id, start) {
+      if (!locate(id) || state.mock.some(h => h.id === id)) return false;
+      state.mock.push(cleanMock({ id, amount: 10, perYear: 4, years: 1, start }));
+      changed();
+      return true;
+    },
+    /** Changes one holding's plan; fields that do not pass the checks keep a safe default. */
+    updateMock(id, patch) {
+      const i = state.mock.findIndex(h => h.id === id);
+      if (i < 0) return false;
+      const next = cleanMock({ ...state.mock[i], ...patch, id });
+      if (JSON.stringify(next) === JSON.stringify(state.mock[i])) return false;
+      state.mock[i] = next;
+      changed();
+      return true;
+    },
+    removeMock(id) {
+      if (!state.mock.some(h => h.id === id)) return false;
+      state.mock = state.mock.filter(h => h.id !== id);
+      changed();
+      return true;
+    },
     /** Marks a fund as a top pick, or clears the mark. */
     toggleFeatured(id) {
       state.featured = state.featured.includes(id) ? state.featured.filter(x => x !== id) : [...state.featured.filter(x => locate(x)), id];

@@ -533,6 +533,43 @@ Object.assign(UI.tc,{quarterlyTitle:"季度回報",mqTitle:"月度及季度回�
   moCheck:y=>`請對照圖片核對 ${y}：各月或各季回報與全年數字不一致。`,
   moDropHint:"月度或季度回報表，或份額類別表 (費用與流動性)。Claude 讀取後填入對應的框。PNG、JPEG、WebP 或 GIF，4.5 MB 以下；可用 Ctrl+V 貼上截圖。",
   moErr_notable:"圖片中未找到月度或季度回報表，也未找到份額類別表。"});
+/* mock portfolio (admins only; js/mock.js) */
+Object.assign(UI.en,{navMock:"Mock Portfolio",mkEyebrow:"Admins only",mkTitle:"Mock Portfolio",
+  mkBody:"Plan commitments to funds on this site, starting in any month: a past first call replays the fund's historical returns, a future one follows its returns as they come in. Values move only when a fund's own monthly, quarterly or yearly return for that period is added to its information.",
+  mkAdd:"Add to Mock Portfolio",mkRemove:"Remove from Mock Portfolio",
+  mkEmpty:"No funds yet. Use the portfolio button on a fund card, or Add to Mock Portfolio in View Fund.",
+  mkCommit:"Total commitment",mkCalled:"Called to date",mkUncalled:v=>`${v} still to call`,mkValue:"Value",mkGain:"Income (gain / loss)",mkRet:"Return on called",
+  mkFund:"Fund",mkAmount:"Total to call ($M)",mkPerYear:"Calls per year",mkYears:"Over",mkStart:"First call",mkThrough:"Returns through",
+  mkFreq:{1:"1 (annual)",2:"2 (semi-annual)",3:"3 (every 4 months)",4:"4 (quarterly)",6:"6 (every 2 months)",12:"12 (monthly)"},
+  mkYearsN:n=>`${n} year${n===1?"":"s"}`,
+  mkPlan:(n,each,step,a,b)=>`${n} call${n===1?"":"s"} of ${each}${n>1?`, every ${step} month${step===1?"":"s"}`:""}: ${a}${n>1?" – "+b:""}`,
+  mkNext:m=>`next call ${m}`,mkDone:"fully called",mkNoData:"No return figures",mkWaiting:"Awaiting first return",
+  mkChart:"Value against capital called",
+  mkNote:"Mock figures for planning only. Each call is made at the start of its month. A quarterly or yearly return is spread evenly over its months for capital called part-way through, and the value changes only once that period's return is available; until then called capital is shown at cost. Returns are as each fund reports them (net or gross); distributions are not modelled. Capital called before a fund's return record begins is held at cost until its first figure."});
+Object.assign(UI.sc,{navMock:"模拟组合",mkEyebrow:"仅管理员可见",mkTitle:"模拟组合",
+  mkBody:"为本网站上的基金规划认缴，首次缴款可选任意月份：选过去的月份按基金历史回报回放，选未来的月份则随回报公布逐步更新。只有当基金自身信息中加入该期间的月度、季度或年度回报后，数值才会更新。",
+  mkAdd:"加入模拟组合",mkRemove:"移出模拟组合",
+  mkEmpty:"尚未加入基金。可点击基金卡片上的组合按钮，或在查看基金中点击「加入模拟组合」。",
+  mkCommit:"认缴总额",mkCalled:"已缴款",mkUncalled:v=>`尚余 ${v} 待缴`,mkValue:"市值",mkGain:"收益 (盈亏)",mkRet:"已缴资本回报",
+  mkFund:"基金",mkAmount:"缴款总额 ($M)",mkPerYear:"每年缴款次数",mkYears:"期限",mkStart:"首次缴款",mkThrough:"回报截至",
+  mkFreq:{1:"1 (每年)",2:"2 (每半年)",3:"3 (每 4 个月)",4:"4 (每季度)",6:"6 (每 2 个月)",12:"12 (每月)"},
+  mkYearsN:n=>`${n} 年`,
+  mkPlan:(n,each,step,a,b)=>`共 ${n} 次，每次 ${each}${n>1?`，每 ${step} 个月一次`:""}：${a}${n>1?" – "+b:""}`,
+  mkNext:m=>`下次缴款 ${m}`,mkDone:"已全部缴款",mkNoData:"暂无回报数据",mkWaiting:"等待首个回报",
+  mkChart:"市值与已缴资本",
+  mkNote:"模拟数据仅供规划参考。每次缴款视为在当月初完成。对于期间中途缴入的资本，季度或年度回报按月平均分摊；只有在该期间回报可得后数值才会更新，此前已缴资本按成本列示。回报按各基金公布口径 (净或毛)；未模拟分配。在基金回报记录开始之前缴入的资本，按成本列示直至首个回报数据。"});
+Object.assign(UI.tc,{navMock:"模擬組合",mkEyebrow:"僅管理員可見",mkTitle:"模擬組合",
+  mkBody:"為本網站上的基金規劃認繳，首次繳款可選任意月份：選過去的月份按基金歷史回報回放，選未來的月份則隨回報公布逐步更新。只有當基金自身資訊中加入該期間的月度、季度或年度回報後，數值才會更新。",
+  mkAdd:"加入模擬組合",mkRemove:"移出模擬組合",
+  mkEmpty:"尚未加入基金。可點擊基金卡片上的組合按鈕，或在查看基金中點擊「加入模擬組合」。",
+  mkCommit:"認繳總額",mkCalled:"已繳款",mkUncalled:v=>`尚餘 ${v} 待繳`,mkValue:"市值",mkGain:"收益 (盈虧)",mkRet:"已繳資本回報",
+  mkFund:"基金",mkAmount:"繳款總額 ($M)",mkPerYear:"每年繳款次數",mkYears:"期限",mkStart:"首次繳款",mkThrough:"回報截至",
+  mkFreq:{1:"1 (每年)",2:"2 (每半年)",3:"3 (每 4 個月)",4:"4 (每季度)",6:"6 (每 2 個月)",12:"12 (每月)"},
+  mkYearsN:n=>`${n} 年`,
+  mkPlan:(n,each,step,a,b)=>`共 ${n} 次，每次 ${each}${n>1?`，每 ${step} 個月一次`:""}：${a}${n>1?" – "+b:""}`,
+  mkNext:m=>`下次繳款 ${m}`,mkDone:"已全部繳款",mkNoData:"暫無回報數據",mkWaiting:"等待首個回報",
+  mkChart:"市值與已繳資本",
+  mkNote:"模擬數據僅供規劃參考。每次繳款視為在當月初完成。對於期間中途繳入的資本，季度或年度回報按月平均分攤；只有在該期間回報可得後數值才會更新，此前已繳資本按成本列示。回報按各基金公布口徑 (淨或毛)；未模擬分配。在基金回報記錄開始之前繳入的資本，按成本列示直至首個回報數據。"});
 /* admin notes: written in Edit Fund, shown in View Fund to admins only */
 Object.assign(UI.en,{adminNoteHead:"Admin Notes",adminNoteTag:"Only admins see this",efAdminNote:"Admin notes (only admins see these, optional)",
   efAdminNoteHelp:"Your team's own notes on this fund: views, follow-ups, meeting points. Investors never see them on the site."});

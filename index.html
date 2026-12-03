@@ -6,14 +6,14 @@
 <title>Fund Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612031200">
+<link rel="stylesheet" href="css/styles.css?v=202612031830">
 </head>
 <body>
 
 <nav id="nav">
   <div class="wrap">
     <a href="#" class="logo"><span class="wordmark" data-i="division"></span></a>
-    <div class="links"><a href="#about" class="on" data-sec="about" data-i="navAbout"></a><a href="#funds" data-sec="funds" data-i="navFunds"></a><a href="#disclosure" data-sec="disclosure" data-i="navDisclosure"></a></div>
+    <div class="links"><a href="#about" class="on" data-sec="about" data-i="navAbout"></a><a href="#funds" data-sec="funds" data-i="navFunds"></a><a href="#mock" data-sec="mock" data-i="navMock" hidden></a><a href="#disclosure" data-sec="disclosure" data-i="navDisclosure"></a></div>
     <div class="nav-right">
       <button class="btn sm" id="addFundBtn" data-i="addFund" hidden></button>
       <div class="lang" id="lang">
@@ -68,6 +68,17 @@
     <div class="track-outer" id="scroller" tabindex="0" aria-label="Funds"><div class="track" id="track"></div></div>
     <div class="progress"><i id="prog"></i></div>
     <p class="tab-desc reveal" id="tabDesc"></p>
+  </div>
+</section>
+
+<!-- mock portfolio: admins only; filled by js/mock.js -->
+<section class="mock" id="mock" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow" data-i="mkEyebrow"></div><h2 data-i="mkTitle"></h2></div>
+      <p data-i="mkBody"></p>
+    </div>
+    <div class="mk-body"></div>
   </div>
 </section>
 
@@ -143,7 +154,7 @@
       <label><span data-i="afVehicle"></span><input id="efVehicle" maxlength="40"></label>
       <label><span data-i="afLiq"></span><input id="efLiq" maxlength="60"></label>
       <label><span data-i="efInception"></span><input id="efInception" type="month"></label>
-      <label><span data-i="efInceptionText"></span><input id="efInceptionText" maxlength="200"></label>
+      <label><span data-i="efInceptionText"></span><textarea id="efInceptionText" rows="2" maxlength="200"></textarea></label>
       <label><span data-i="efAum"></span><input id="efAum" type="number" step="0.001" min="0"></label>
       <label><span data-i="efAumText"></span><input id="efAumText" maxlength="120"></label>
       <label class="wide"><span data-i="afStrategy"></span><textarea id="efStrategy" maxlength="600"></textarea></label>
@@ -187,17 +198,18 @@
 <!-- Scripts load in this order on purpose: settings, wording, data, storage, auth, then the page logic.
      The ?v= number makes browsers fetch fresh copies. Change it (all at once) whenever these files change,
      otherwise a browser can mix an old script with a new page and the funds will not show. -->
-<script src="js/config.js?v=202612031200"></script>
-<script src="js/i18n.js?v=202612031200"></script>
-<script src="js/funds-data.js?v=202612031200"></script>
-<script src="js/fund-store.js?v=202612031200"></script>
-<script src="js/auth.js?v=202612031200"></script>
-<script src="js/app.js?v=202612031200"></script>
-<script src="js/account.js?v=202612031200"></script>
-<script src="js/pptx-reader.js?v=202612031200"></script>
-<script src="js/add-fund.js?v=202612031200"></script>
-<script src="js/edit-fund.js?v=202612031200"></script>
-<script src="js/repo.js?v=202612031200"></script>
-<script src="js/reorder.js?v=202612031200"></script>
+<script src="js/config.js?v=202612031830"></script>
+<script src="js/i18n.js?v=202612031830"></script>
+<script src="js/funds-data.js?v=202612031830"></script>
+<script src="js/fund-store.js?v=202612031830"></script>
+<script src="js/auth.js?v=202612031830"></script>
+<script src="js/app.js?v=202612031830"></script>
+<script src="js/account.js?v=202612031830"></script>
+<script src="js/pptx-reader.js?v=202612031830"></script>
+<script src="js/add-fund.js?v=202612031830"></script>
+<script src="js/edit-fund.js?v=202612031830"></script>
+<script src="js/repo.js?v=202612031830"></script>
+<script src="js/mock.js?v=202612031830"></script>
+<script src="js/reorder.js?v=202612031830"></script>
 </body>
 </html>

@@ -648,6 +648,53 @@ nav{animation:navdrop .9s cubic-bezier(.22,.8,.2,1) both}
 .vint-tbl th+th,.vint-tbl td+td{padding-left:12px}
 .bars.vint{justify-content:space-around}
 .bars.vint .bar{flex:0 1 44px}                                   /* two or three earlier funds: slim bars, not wide blocks */
+
+/* ---------- mock portfolio (admins only; js/mock.js) ---------- */
+.tool.mk.on{background:#fff;border-color:#fff;color:var(--navy)}
+section.mock{padding:96px 0 110px;background:#fff;border-top:1px solid var(--line)}
+section.mock[hidden]{display:none}
+.mock .sec-head h2{white-space:normal}
+.mk-empty{padding:34px;border:1.5px dashed #c3c8d6;color:var(--muted);text-align:center;font-size:14px;line-height:1.7}
+.mk-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin-bottom:28px}
+.mk-kpis>div{padding:20px 22px;border-left:1px solid var(--line);min-width:0}
+.mk-kpis>div:first-child{border-left:0}
+.mk-kpis span{display:block;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.mk-kpis b{display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,28px);font-weight:600;color:var(--navy);margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mk-kpis small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.mk-kpis b.pos,.mk-tbl td.pos{color:var(--pos)}
+.mk-kpis b.neg,.mk-tbl td.neg{color:var(--neg)}
+.mk-chart{margin:0 0 30px;padding:18px 20px 8px;border:1px solid var(--line)}
+.mk-chart figcaption{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:6px}
+.mk-chart figcaption b{font-size:13px;color:var(--navy);font-weight:600;margin-right:auto}
+.mk-chart figcaption i{display:inline-block;width:16px;height:0;border-top:2px solid var(--navy);vertical-align:middle;margin-right:6px}
+.mk-chart figcaption i.c{border-top:2px dashed var(--gold)}
+.mk-chart svg{display:block;width:100%;height:auto}
+.mk-chart text{font-size:11px;fill:#8a91a8;font-family:var(--sans)}
+.mk-chart .grid{stroke:#eceef4}
+.mk-chart path{fill:none;stroke-width:2;stroke-linejoin:round}
+.mk-chart path.value{stroke:var(--navy)}
+.mk-chart path.called{stroke:var(--gold);stroke-dasharray:5 4}
+.mk-scroll{overflow-x:auto;border:1px solid var(--line)}
+.mk-tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.mk-tbl th{font-weight:500;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);text-align:right;padding:12px 10px;border-bottom:1px solid var(--navy);white-space:nowrap;background:#fafbfd}
+.mk-tbl td{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--ink)}
+.mk-tbl tr:last-child td{border-bottom:0}
+.mk-tbl th:first-child,.mk-tbl td:first-child{text-align:left;padding-left:16px}
+.mk-tbl td.mk-name{white-space:normal;min-width:240px;max-width:340px}
+.mk-tbl td.mk-name b{display:block;color:var(--navy);font-weight:600;line-height:1.35}
+.mk-tbl td.mk-name small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.mk-tbl input,.mk-tbl select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid #cfd3df;background:#fff;color:var(--ink);outline:none}
+.mk-tbl input:focus,.mk-tbl select:focus{border-color:var(--navy)}
+.mk-tbl input[type=number]{width:84px;text-align:right}
+.mk-tbl input[type=month]{width:140px}
+.mk-tbl td.mk-thru.wait{color:var(--muted);font-style:italic}
+.mk-del{width:28px;height:28px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;transition:.2s}
+.mk-del:hover{border-color:var(--neg);color:var(--neg)}
+.mk-note{font-size:12px;line-height:1.7;color:var(--muted);margin-top:16px;max-width:900px}
+@media (max-width:820px){.mk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mk-kpis>div:nth-child(3){border-left:0}.mk-kpis>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:680px){section.mock{padding:70px 0 80px}.mk-kpis>div{padding:16px}}
+.mk-tbl th.mk-set,.mk-tbl td.mk-set{border-left:1px solid var(--line);padding-left:14px}
+.mk-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -655,7 +702,7 @@ nav{animation:navdrop .9s cubic-bezier(.22,.8,.2,1) both}
 <nav id="nav">
   <div class="wrap">
     <a href="#" class="logo"><span class="wordmark" data-i="division"></span></a>
-    <div class="links"><a href="#about" class="on" data-sec="about" data-i="navAbout"></a><a href="#funds" data-sec="funds" data-i="navFunds"></a><a href="#disclosure" data-sec="disclosure" data-i="navDisclosure"></a></div>
+    <div class="links"><a href="#about" class="on" data-sec="about" data-i="navAbout"></a><a href="#funds" data-sec="funds" data-i="navFunds"></a><a href="#mock" data-sec="mock" data-i="navMock" hidden></a><a href="#disclosure" data-sec="disclosure" data-i="navDisclosure"></a></div>
     <div class="nav-right">
       <button class="btn sm" id="addFundBtn" data-i="addFund" hidden></button>
       <div class="lang" id="lang">
@@ -710,6 +757,17 @@ nav{animation:navdrop .9s cubic-bezier(.22,.8,.2,1) both}
     <div class="track-outer" id="scroller" tabindex="0" aria-label="Funds"><div class="track" id="track"></div></div>
     <div class="progress"><i id="prog"></i></div>
     <p class="tab-desc reveal" id="tabDesc"></p>
+  </div>
+</section>
+
+<!-- mock portfolio: admins only; filled by js/mock.js -->
+<section class="mock" id="mock" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow" data-i="mkEyebrow"></div><h2 data-i="mkTitle"></h2></div>
+      <p data-i="mkBody"></p>
+    </div>
+    <div class="mk-body"></div>
   </div>
 </section>
 
@@ -785,7 +843,7 @@ nav{animation:navdrop .9s cubic-bezier(.22,.8,.2,1) both}
       <label><span data-i="afVehicle"></span><input id="efVehicle" maxlength="40"></label>
       <label><span data-i="afLiq"></span><input id="efLiq" maxlength="60"></label>
       <label><span data-i="efInception"></span><input id="efInception" type="month"></label>
-      <label><span data-i="efInceptionText"></span><input id="efInceptionText" maxlength="200"></label>
+      <label><span data-i="efInceptionText"></span><textarea id="efInceptionText" rows="2" maxlength="200"></textarea></label>
       <label><span data-i="efAum"></span><input id="efAum" type="number" step="0.001" min="0"></label>
       <label><span data-i="efAumText"></span><input id="efAumText" maxlength="120"></label>
       <label class="wide"><span data-i="afStrategy"></span><textarea id="efStrategy" maxlength="600"></textarea></label>
@@ -1386,6 +1444,43 @@ Object.assign(UI.tc,{quarterlyTitle:"季度回報",mqTitle:"月度及季度回�
   moCheck:y=>`請對照圖片核對 ${y}：各月或各季回報與全年數字不一致。`,
   moDropHint:"月度或季度回報表，或份額類別表 (費用與流動性)。Claude 讀取後填入對應的框。PNG、JPEG、WebP 或 GIF，4.5 MB 以下；可用 Ctrl+V 貼上截圖。",
   moErr_notable:"圖片中未找到月度或季度回報表，也未找到份額類別表。"});
+/* mock portfolio (admins only; js/mock.js) */
+Object.assign(UI.en,{navMock:"Mock Portfolio",mkEyebrow:"Admins only",mkTitle:"Mock Portfolio",
+  mkBody:"Plan commitments to funds on this site, starting in any month: a past first call replays the fund's historical returns, a future one follows its returns as they come in. Values move only when a fund's own monthly, quarterly or yearly return for that period is added to its information.",
+  mkAdd:"Add to Mock Portfolio",mkRemove:"Remove from Mock Portfolio",
+  mkEmpty:"No funds yet. Use the portfolio button on a fund card, or Add to Mock Portfolio in View Fund.",
+  mkCommit:"Total commitment",mkCalled:"Called to date",mkUncalled:v=>`${v} still to call`,mkValue:"Value",mkGain:"Income (gain / loss)",mkRet:"Return on called",
+  mkFund:"Fund",mkAmount:"Total to call ($M)",mkPerYear:"Calls per year",mkYears:"Over",mkStart:"First call",mkThrough:"Returns through",
+  mkFreq:{1:"1 (annual)",2:"2 (semi-annual)",3:"3 (every 4 months)",4:"4 (quarterly)",6:"6 (every 2 months)",12:"12 (monthly)"},
+  mkYearsN:n=>`${n} year${n===1?"":"s"}`,
+  mkPlan:(n,each,step,a,b)=>`${n} call${n===1?"":"s"} of ${each}${n>1?`, every ${step} month${step===1?"":"s"}`:""}: ${a}${n>1?" – "+b:""}`,
+  mkNext:m=>`next call ${m}`,mkDone:"fully called",mkNoData:"No return figures",mkWaiting:"Awaiting first return",
+  mkChart:"Value against capital called",
+  mkNote:"Mock figures for planning only. Each call is made at the start of its month. A quarterly or yearly return is spread evenly over its months for capital called part-way through, and the value changes only once that period's return is available; until then called capital is shown at cost. Returns are as each fund reports them (net or gross); distributions are not modelled. Capital called before a fund's return record begins is held at cost until its first figure."});
+Object.assign(UI.sc,{navMock:"模拟组合",mkEyebrow:"仅管理员可见",mkTitle:"模拟组合",
+  mkBody:"为本网站上的基金规划认缴，首次缴款可选任意月份：选过去的月份按基金历史回报回放，选未来的月份则随回报公布逐步更新。只有当基金自身信息中加入该期间的月度、季度或年度回报后，数值才会更新。",
+  mkAdd:"加入模拟组合",mkRemove:"移出模拟组合",
+  mkEmpty:"尚未加入基金。可点击基金卡片上的组合按钮，或在查看基金中点击「加入模拟组合」。",
+  mkCommit:"认缴总额",mkCalled:"已缴款",mkUncalled:v=>`尚余 ${v} 待缴`,mkValue:"市值",mkGain:"收益 (盈亏)",mkRet:"已缴资本回报",
+  mkFund:"基金",mkAmount:"缴款总额 ($M)",mkPerYear:"每年缴款次数",mkYears:"期限",mkStart:"首次缴款",mkThrough:"回报截至",
+  mkFreq:{1:"1 (每年)",2:"2 (每半年)",3:"3 (每 4 个月)",4:"4 (每季度)",6:"6 (每 2 个月)",12:"12 (每月)"},
+  mkYearsN:n=>`${n} 年`,
+  mkPlan:(n,each,step,a,b)=>`共 ${n} 次，每次 ${each}${n>1?`，每 ${step} 个月一次`:""}：${a}${n>1?" – "+b:""}`,
+  mkNext:m=>`下次缴款 ${m}`,mkDone:"已全部缴款",mkNoData:"暂无回报数据",mkWaiting:"等待首个回报",
+  mkChart:"市值与已缴资本",
+  mkNote:"模拟数据仅供规划参考。每次缴款视为在当月初完成。对于期间中途缴入的资本，季度或年度回报按月平均分摊；只有在该期间回报可得后数值才会更新，此前已缴资本按成本列示。回报按各基金公布口径 (净或毛)；未模拟分配。在基金回报记录开始之前缴入的资本，按成本列示直至首个回报数据。"});
+Object.assign(UI.tc,{navMock:"模擬組合",mkEyebrow:"僅管理員可見",mkTitle:"模擬組合",
+  mkBody:"為本網站上的基金規劃認繳，首次繳款可選任意月份：選過去的月份按基金歷史回報回放，選未來的月份則隨回報公布逐步更新。只有當基金自身資訊中加入該期間的月度、季度或年度回報後，數值才會更新。",
+  mkAdd:"加入模擬組合",mkRemove:"移出模擬組合",
+  mkEmpty:"尚未加入基金。可點擊基金卡片上的組合按鈕，或在查看基金中點擊「加入模擬組合」。",
+  mkCommit:"認繳總額",mkCalled:"已繳款",mkUncalled:v=>`尚餘 ${v} 待繳`,mkValue:"市值",mkGain:"收益 (盈虧)",mkRet:"已繳資本回報",
+  mkFund:"基金",mkAmount:"繳款總額 ($M)",mkPerYear:"每年繳款次數",mkYears:"期限",mkStart:"首次繳款",mkThrough:"回報截至",
+  mkFreq:{1:"1 (每年)",2:"2 (每半年)",3:"3 (每 4 個月)",4:"4 (每季度)",6:"6 (每 2 個月)",12:"12 (每月)"},
+  mkYearsN:n=>`${n} 年`,
+  mkPlan:(n,each,step,a,b)=>`共 ${n} 次，每次 ${each}${n>1?`，每 ${step} 個月一次`:""}：${a}${n>1?" – "+b:""}`,
+  mkNext:m=>`下次繳款 ${m}`,mkDone:"已全部繳款",mkNoData:"暫無回報數據",mkWaiting:"等待首個回報",
+  mkChart:"市值與已繳資本",
+  mkNote:"模擬數據僅供規劃參考。每次繳款視為在當月初完成。對於期間中途繳入的資本，季度或年度回報按月平均分攤；只有在該期間回報可得後數值才會更新，此前已繳資本按成本列示。回報按各基金公布口徑 (淨或毛)；未模擬分配。在基金回報記錄開始之前繳入的資本，按成本列示直至首個回報數據。"});
 /* admin notes: written in Edit Fund, shown in View Fund to admins only */
 Object.assign(UI.en,{adminNoteHead:"Admin Notes",adminNoteTag:"Only admins see this",efAdminNote:"Admin notes (only admins see these, optional)",
   efAdminNoteHelp:"Your team's own notes on this fund: views, follow-ups, meeting points. Investors never see them on the site."});
@@ -1746,6 +1841,8 @@ Object.values(FUNDS).flat().forEach(f=>{ if(EXTRA[f.name]) Object.assign(f,EXTRA
      names       { built-in strategy id: name }      built-in strategies admins renamed
      stats       [ "130+", "40+", "9" ]      the three cover-page numbers, once an admin has edited them
      featured    [ fundId, ... ]             top picks: funds admins marked with a star
+     mock        [ { id, amount, perYear, years, start } ]   the admins' mock portfolio (js/mock.js): per fund, the total
+                                             amount to call in $M, calls per year, over how many years, first call month
    This file only holds that state in memory and rebuilds the live FUNDS list from it.
    Loading and saving the file is done by js/repo.js, which is told about every change through onChange(). */
 const FundStore = (() => {
@@ -1761,7 +1858,20 @@ const FundStore = (() => {
   LISTED.forEach(s => { FUNDS[s] = FUNDS[s].filter(f => !(f.home && f.home !== s && FUNDS[f.home] && FUNDS[f.home].push(f))); });
   const ORIGINAL = clone(Object.fromEntries(BUILT_IN.map(s => [s, FUNDS[s]])));                      // pristine copy to rebuild from
 
-  const empty = () => ({ strategies: [], funds: {}, hidden: [], overrides: {}, order: {}, removed: [], names: {}, featured: [] });
+  /* one mock-portfolio holding, with every field checked: calls per year divides twelve so calls fall on whole months */
+  const MOCK_PER_YEAR = [1, 2, 3, 4, 6, 12];
+  const cleanMock = h => {
+    if (!h || typeof h.id !== "string" || !h.id) return null;
+    const amount = Number(h.amount), perYear = Number(h.perYear), years = Number(h.years);
+    return {
+      id: h.id,
+      amount: amount > 0 && amount < 1e6 ? Math.round(amount * 1000) / 1000 : 10,
+      perYear: MOCK_PER_YEAR.includes(perYear) ? perYear : 4,
+      years: Number.isInteger(years) && years >= 1 && years <= 10 ? years : 1,
+      start: /^(19|20)\d{2}-(0[1-9]|1[0-2])$/.test(h.start) ? h.start : null
+    };
+  };
+  const empty = () => ({ strategies: [], funds: {}, hidden: [], overrides: {}, order: {}, removed: [], names: {}, featured: [], mock: [] });
   const normalise = s => ({
     strategies: Array.isArray(s && s.strategies) ? s.strategies : [],
     funds: s && s.funds && typeof s.funds === "object" ? s.funds : {},
@@ -1771,7 +1881,8 @@ const FundStore = (() => {
     removed: Array.isArray(s && s.removed) ? s.removed.filter(id => BUILT_IN.includes(id)) : [],
     names: Object.fromEntries(BUILT_IN.filter(id => s && s.names && typeof s.names[id] === "string" && s.names[id]).map(id => [id, s.names[id].slice(0, 200)])),
     stats: Array.isArray(s && s.stats) && s.stats.length === 3 ? s.stats.map(x => String(x).slice(0, 12)) : null,
-    featured: Array.isArray(s && s.featured) ? [...new Set(s.featured.map(String))] : []
+    featured: Array.isArray(s && s.featured) ? [...new Set(s.featured.map(String))] : [],
+    mock: Array.isArray(s && s.mock) ? s.mock.map(cleanMock).filter(Boolean).filter((h, i, all) => all.findIndex(x => x.id === h.id) === i) : []
   });
   let state = empty();
   let listener = () => {};
@@ -1896,6 +2007,35 @@ const FundStore = (() => {
     /** Ids of the top picks that are on the site. */
     featured: () => state.featured.filter(id => locate(id)),
     isFeatured: id => state.featured.includes(id),
+
+    /* ---- mock portfolio (admins only) ---- */
+    MOCK_PER_YEAR,
+    /** The holdings whose fund still exists, in the order they were added (copies). */
+    mock: () => clone(state.mock.filter(h => locate(h.id))),
+    inMock: id => state.mock.some(h => h.id === id),
+    /** Adds a fund with the default plan: $10M called quarterly over one year, first call on `start` ("YYYY-MM"). */
+    addMock(id, start) {
+      if (!locate(id) || state.mock.some(h => h.id === id)) return false;
+      state.mock.push(cleanMock({ id, amount: 10, perYear: 4, years: 1, start }));
+      changed();
+      return true;
+    },
+    /** Changes one holding's plan; fields that do not pass the checks keep a safe default. */
+    updateMock(id, patch) {
+      const i = state.mock.findIndex(h => h.id === id);
+      if (i < 0) return false;
+      const next = cleanMock({ ...state.mock[i], ...patch, id });
+      if (JSON.stringify(next) === JSON.stringify(state.mock[i])) return false;
+      state.mock[i] = next;
+      changed();
+      return true;
+    },
+    removeMock(id) {
+      if (!state.mock.some(h => h.id === id)) return false;
+      state.mock = state.mock.filter(h => h.id !== id);
+      changed();
+      return true;
+    },
     /** Marks a fund as a top pick, or clears the mark. */
     toggleFeatured(id) {
       state.featured = state.featured.includes(id) ? state.featured.filter(x => x !== id) : [...state.featured.filter(x => locate(x)), id];
@@ -2099,6 +2239,7 @@ function cardHTML(f,i){
     <div class="card-top${Auth.isAdmin()?" has-tools":""}">${FundStore.isFeatured(f.id)?`<span class="pick-wrap">${PICK_STAR}<em>${t("pickLabel")}</em></span>`:""}${Auth.isAdmin()?`<div class="card-tools">
         <button class="tool star${FundStore.isFeatured(f.id)?" on":""}" data-star="${f.id}" title="${t(FundStore.isFeatured(f.id)?"pickRemove":"pickAdd")}" aria-label="${t(FundStore.isFeatured(f.id)?"pickRemove":"pickAdd")}" aria-pressed="${FundStore.isFeatured(f.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"/></svg></button>
         ${tab!==FOCUS&&tabFunds().length>1?`<button class="tool grip" data-grip title="${t("reorder")}" aria-label="${t("reorder")}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="1.9"/><circle cx="16" cy="5" r="1.9"/><circle cx="8" cy="12" r="1.9"/><circle cx="16" cy="12" r="1.9"/><circle cx="8" cy="19" r="1.9"/><circle cx="16" cy="19" r="1.9"/></svg></button>`:""}
+        <button class="tool mk${FundStore.inMock(f.id)?" on":""}" data-mock="${f.id}" title="${t(FundStore.inMock(f.id)?"mkRemove":"mkAdd")}" aria-label="${t(FundStore.inMock(f.id)?"mkRemove":"mkAdd")}" aria-pressed="${FundStore.inMock(f.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8V9h5.2A8.5 8.5 0 0 0 15 3.8z"/></svg></button>
         <button class="tool" data-edit="${f.id}" title="${t("edit")}" aria-label="${t("edit")}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button>
         <button class="tool del" data-delfund="${f.id}" title="${t("del")}" aria-label="${t("del")}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
       </div>`:""}${stratTag(f)||anon()?"":`<span class="tag">${L(f.tag)}</span>`}${stratTag(f)?`<div class="tags"><span class="tag strat">${stratTag(f)}</span>${anon()?"":`<span class="tag">${L(f.tag)}</span>`}</div>`:""}<h3>${title(f)}</h3>${anon()?"":`<div class="mgr">${L(f.mgr)} · ${veh(f)}</div>`}</div>
@@ -2198,6 +2339,7 @@ function applyLang(){
   renderTabs();
   renderCards(true);
   if(openFund) openD(openFund);
+  if(window.renderMock) renderMock();                     // the admins' mock portfolio (js/mock.js)
   if(window.onLangChange) onLangChange();                 // lets account.js refresh login / admin controls
 }
 const langBox=document.getElementById("lang"), langBtn=document.getElementById("langBtn");
@@ -2375,10 +2517,11 @@ addEventListener("pointerup",()=>{
 scroller.addEventListener("click",e=>{if(justDragged){e.preventDefault();e.stopPropagation()}},true);
 
 /* Block trackpad swipe-to-go-back / forward (also covers Safari, which ignores overscroll-behavior for this).
-   Horizontal wheel movement is allowed only while the fund carousel can still scroll that way. */
+   Horizontal wheel movement is allowed only while the fund carousel, or the Mock Portfolio table, can still scroll
+   that way. */
 document.addEventListener("wheel",e=>{
   if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;            // vertical scrolling: leave alone
-  const sc=e.target.closest&&e.target.closest("#scroller");
+  const sc=e.target.closest&&e.target.closest("#scroller,.mk-scroll");
   if(sc){
     const max=sc.scrollWidth-sc.clientWidth;
     const canScroll=e.deltaX<0?sc.scrollLeft>0:sc.scrollLeft<max-1;
@@ -2388,11 +2531,18 @@ document.addEventListener("wheel",e=>{
 },{passive:false});
 
 /* keyboard: hold ← / → to slide continuously; Home / End jump */
-let keyDir=0, keyLoop=0, kv=0;
+let keyDir=0, keyLoop=0, kv=0, keyEl=scroller;
+/* The keys move whichever sideways-scrolling area is nearest the middle of the screen: the fund cards, or the
+   admins' Mock Portfolio table when it is wider than the page. */
+function keyTarget(){
+  const mid=innerHeight/2, gap=el=>{const r=el.getBoundingClientRect();return r.bottom<0||r.top>innerHeight?Infinity:Math.abs((r.top+r.bottom)/2-mid)};
+  const mk=document.querySelector("#mock:not([hidden]) .mk-scroll");
+  return mk&&mk.scrollWidth>mk.clientWidth+1&&gap(mk)<gap(scroller)?mk:scroller;
+}
 function keySlide(){                                    // held: steady speed; released: glide out
   if(keyDir) kv=keyDir*Math.max(Math.abs(kv),18); else kv*=0.9;
   if(Math.abs(kv)<0.5){kv=0;scroller.classList.remove("dragging");return}
-  scroller.scrollLeft+=kv; keyLoop=requestAnimationFrame(keySlide);
+  keyEl.scrollLeft+=kv; keyLoop=requestAnimationFrame(keySlide);
 }
 addEventListener("keydown",e=>{
   if(e.key==="Escape"){closeD();return}
@@ -2400,10 +2550,16 @@ addEventListener("keydown",e=>{
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
     e.preventDefault();
     const d=e.key==="ArrowRight"?1:-1;
-    if(keyDir!==d){keyDir=d;if(Math.sign(kv)!==d)kv=0;cancelAnimationFrame(glide);scroller.classList.add("dragging");cancelAnimationFrame(keyLoop);keySlide()}
+    if(keyDir!==d){
+      const el=keyTarget(); if(el!==keyEl){kv=0;keyEl=el}
+      keyDir=d;if(Math.sign(kv)!==d)kv=0;
+      if(keyEl===scroller){cancelAnimationFrame(glide);scroller.classList.add("dragging")}
+      cancelAnimationFrame(keyLoop);keySlide();
+    }
   }
-  if(e.key==="Home"&&document.activeElement===scroller){e.preventDefault();scroller.scrollTo({left:0,behavior:"smooth"})}
-  if(e.key==="End"&&document.activeElement===scroller){e.preventDefault();scroller.scrollTo({left:scroller.scrollWidth,behavior:"smooth"})}
+  const box=document.activeElement===scroller||document.activeElement.classList.contains("mk-scroll")?document.activeElement:null;
+  if(e.key==="Home"&&box){e.preventDefault();box.scrollTo({left:0,behavior:"smooth"})}
+  if(e.key==="End"&&box){e.preventDefault();box.scrollTo({left:box.scrollWidth,behavior:"smooth"})}
 });
 addEventListener("keyup",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft")keyDir=0});
 addEventListener("blur",()=>keyDir=0);
@@ -2485,7 +2641,7 @@ const classesOf=f=>{const c=f.classes&&(f.classes.head?f.classes:L(f.classes));r
 /* drawer */
 const drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim");
 let openFund=null;
-track.addEventListener("click",e=>{const b=e.target.closest(".more");if(b)openD(tabFunds()[b.dataset.n]);const s=e.target.closest("[data-star]");if(s)togglePick(s.dataset.star);const v=e.target.closest("[data-save]");if(v)toggleSave(v.dataset.save)});
+track.addEventListener("click",e=>{const b=e.target.closest(".more");if(b)openD(tabFunds()[b.dataset.n]);const s=e.target.closest("[data-star]");if(s)togglePick(s.dataset.star);const v=e.target.closest("[data-save]");if(v)toggleSave(v.dataset.save);const k=e.target.closest("[data-mock]");if(k)toggleMock(k.dataset.mock)});
 function openD(f){
   const keep=openFund===f?drawer.scrollTop:0; openFund=f;
   const rows=[...(f.hist||[]),...f.perf];
@@ -2521,7 +2677,7 @@ function openD(f){
     ${Auth.isAdmin()&&f.adminNote?`<div class="d-anote"><h4>${t("adminNoteHead")} <small>${t("adminNoteTag")}</small></h4><p>${f.adminNote}</p></div>`:""}
     <p class="note">${f.note&&!anon()?L(f.note)+" ":""}${t("past")}</p>
     <div class="d-save"><button class="btn ghost${MyFocus.has(f.id)?" on":""}" onclick="toggleSave('${f.id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.6 6.5 20.5z"/></svg> ${t(MyFocus.has(f.id)?"saveRemove":"saveAdd")}</button></div>
-    ${Auth.isAdmin()?`<div class="d-admin"><button class="btn ghost" onclick="openEdit('${f.id}')">${t("edit")}</button><button class="btn ghost" onclick="togglePick('${f.id}')">${t(FundStore.isFeatured(f.id)?"pickRemove":"pickAdd")}</button>${f.custom?`<button class="btn ghost" onclick="translateNow('${f.id}')">${t(f.translated?"retranslate":"translate")}</button>`:""}<button class="btn danger" onclick="deleteFund('${f.id}')">${t("del")}</button></div>`:""}
+    ${Auth.isAdmin()?`<div class="d-admin"><button class="btn ghost" onclick="openEdit('${f.id}')">${t("edit")}</button><button class="btn ghost" onclick="togglePick('${f.id}')">${t(FundStore.isFeatured(f.id)?"pickRemove":"pickAdd")}</button><button class="btn ghost" onclick="toggleMock('${f.id}')">${t(FundStore.inMock(f.id)?"mkRemove":"mkAdd")}</button>${f.custom?`<button class="btn ghost" onclick="translateNow('${f.id}')">${t(f.translated?"retranslate":"translate")}</button>`:""}<button class="btn danger" onclick="deleteFund('${f.id}')">${t("del")}</button></div>`:""}
   </div>`;
   drawer.classList.add("on");scrim.classList.add("on");drawer.setAttribute("aria-hidden","false");drawer.scrollTop=keep;
 }
@@ -2533,7 +2689,7 @@ const navLinks=[...document.querySelectorAll(".links a[data-sec]")];
 function spy(){
   const line=innerHeight*0.4;
   let cur="about";
-  for(const a of navLinks){const el=document.getElementById(a.dataset.sec); if(el&&el.getBoundingClientRect().top<=line) cur=a.dataset.sec}
+  for(const a of navLinks){const el=document.getElementById(a.dataset.sec); if(el&&!el.hidden&&el.getBoundingClientRect().top<=line) cur=a.dataset.sec}
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) cur="disclosure";
   navLinks.forEach(a=>a.classList.toggle("on",a.dataset.sec===cur));
 }
@@ -3730,6 +3886,193 @@ ghInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDef
   applyLang();
   if (Auth.isAdmin() && Repo.hasToken() && Repo.untranslated(FundStore.getState())) watchTranslation(0);
 })();
+</script>
+<script>
+/* ===== js/mock.js ===== */
+/* ---------- Mock portfolio (admins only) ----------
+   Admins pick funds from the cards and plan a commitment to each: a total amount to call, how many calls a year
+   (spaced equally, so 4 a year means one call every three months), over how many years, and the month of the first
+   call. The holdings live in the shared data (FundStore.mock()); nothing about the results is stored.
+
+   The first call can be any month, past or future: a past one uses the fund's historical returns. Results are worked out every time the page draws, from each fund's own
+   returns (its monthly or quarterly table and its yearly figures), so updating a fund's information is all it takes:
+   the portfolio follows. A holding's value changes only when a return covering that period is available.
+   Depends on: FundStore, Auth, t / lang / zh / monthNames / esc / applyLang / renderCards / refreshOpenFund (app.js),
+   needToken (repo.js). */
+
+const MockCalc = (() => {
+  const idx = s => { const [y, m] = String(s).split("-").map(Number); return y * 12 + m - 1; };   // "2027-03" -> month number
+  const str = i => `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, "0")}`;
+  const nowIdx = (d = new Date()) => d.getFullYear() * 12 + d.getMonth();
+
+  /** The fund's returns as periods { a, e, r }: first and last month (inclusive) and the return in %, without overlaps.
+      Monthly and quarterly figures come first. A yearly or year-to-date figure fills the months they leave open at the
+      end of its period: what is left of the year's return after the months already covered. */
+  function periods(f) {
+    const out = [], owner = new Map();                          // month -> the period that covers it
+    const add = p => { out.push(p); for (let m = p.a; m <= p.e; m++) owner.set(m, p); };
+    for (const row of f.monthly || []) {
+      const y = +row.y, q = row.m.length === 4;
+      row.m.forEach((v, i) => {
+        if (v == null) return;
+        const a = y * 12 + (q ? i * 3 : i);
+        add({ a, e: a + (q ? 2 : 0), r: v });
+      });
+    }
+    for (const p of [...(f.hist || []), ...(f.perf || [])]) {
+      const y = +p[0], v = p[1];
+      if (!(y > 1900) || typeof v !== "number") continue;
+      const a = y * 12 + (p[2] === "p" ? (p[3] || 1) - 1 : 0), e = y * 12 + (p[2] === "ytd" ? (p[3] || 12) - 1 : 11);
+      if (e < a) continue;
+      let k = a, grown = 1;                                     // months a..k-1 are already covered by finer figures
+      while (k <= e && owner.has(k)) {
+        const q = owner.get(k);
+        if (q.a < a || q.e > e) { k = -1; break; }              // a finer period straddles the edge: leave this figure out
+        grown *= 1 + q.r / 100; k = q.e + 1;
+      }
+      if (k < 0 || k > e) continue;                             // nothing left open
+      let open = true;
+      for (let m = k; m <= e; m++) if (owner.has(m)) open = false;
+      if (!open) continue;                                      // the open months are not one block at the end
+      add({ a: k, e, r: ((1 + v / 100) / grown - 1) * 100 });
+    }
+    return out.sort((x, y) => x.a - y.a);
+  }
+
+  /** One holding up to `today` (a Date). Calls are made at the start of their month. Inside a quarterly or yearly
+      period the return is spread evenly over its months, so capital called part-way through earns its share;
+      the value shown changes only at the end of a period whose return is known. */
+  function run(f, h, today = new Date()) {
+    const S = h.start ? idx(h.start) : nowIdx(today) + 1, T = nowIdx(today);
+    const step = 12 / h.perYear, n = h.perYear * h.years, each = h.amount / n;
+    const calls = Array.from({ length: n }, (_, k) => S + k * step);
+    const P = periods(f), owner = new Map();
+    P.forEach(p => { for (let m = p.a; m <= p.e; m++) owner.set(m, p); });
+    let called = 0, worth = 0, shown = 0, through = null;
+    const series = [];
+    for (let m = S; m <= T; m++) {
+      const c = calls.filter(x => x === m).length * each;
+      called += c; worth += c; shown += c;
+      const p = owner.get(m);
+      if (p) {
+        worth *= Math.pow(1 + p.r / 100, 1 / (p.e - p.a + 1));
+        if (m === p.e) { shown = worth; through = m; }
+      }
+      series.push({ m, called, value: shown });
+    }
+    const next = calls.find(x => x > T);
+    return {
+      start: S, each, calls, called, uncalled: h.amount - called, value: shown, gain: shown - called,
+      ret: called > 0 ? (shown / called - 1) * 100 : null, through, next: next == null ? null : next,
+      hasData: P.length > 0, series
+    };
+  }
+  return { periods, run, idx, str, nowIdx };
+})();
+
+/* ---------- the Mock Portfolio section ---------- */
+const mockSec = document.getElementById("mock"), mockNav = document.querySelector('.links a[data-sec="mock"]');
+const mkMoney = v => { const a = Math.abs(v), s = v < -0.0005 ? "−" : ""; return a >= 1000 ? `${s}$${(a / 1000).toFixed(2)}bn` : `${s}$${a.toFixed(2)}M`; };
+const mkSigned = v => (v > 0.0005 ? "+" : "") + mkMoney(v);
+const mkPct = v => v == null ? "—" : (v > 0.005 ? "+" : v < -0.005 ? "−" : "") + Math.abs(v).toFixed(2) + "%";
+const mkMonth = i => zh() ? `${Math.floor(i / 12)}年${i % 12 + 1}月` : `${MON[i % 12]} ${Math.floor(i / 12)}`;
+const mkCls = v => v > 0.0005 ? "pos" : v < -0.0005 ? "neg" : "";
+
+/** Card button and View Fund button: put a fund in the mock portfolio, or take it out. */
+function toggleMock(id) {
+  if (!Auth.isAdmin() || needToken()) return;
+  if (FundStore.inMock(id)) FundStore.removeMock(id);
+  else FundStore.addMock(id, MockCalc.str(MockCalc.nowIdx()));            // first call this month; the admin can move it back or forward
+  renderCards(true);
+  refreshOpenFund(id);
+  renderMock();
+}
+
+/** Line chart of the portfolio's value against the capital called, month by month. */
+function mockChart(rows) {
+  if (rows.length < 2) return "";
+  const W = 760, H = 200, L = 64, B = 26, top = 12;
+  const max = Math.max(...rows.map(r => Math.max(r.value, r.called)), 0.01) * 1.08;
+  const x = i => L + (W - L - 10) * i / (rows.length - 1), y = v => top + (H - top - B) * (1 - v / max);
+  const path = key => rows.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(r[key]).toFixed(1)}`).join("");
+  const ticks = [0, 0.5, 1].map(f => max / 1.08 * f);
+  const every = Math.max(1, Math.ceil(rows.length / 8));
+  return `<figure class="mk-chart"><figcaption><b>${t("mkChart")}</b><span><i class="v"></i>${t("mkValue")}</span><span><i class="c"></i>${t("mkCalled")}</span></figcaption>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("mkChart")}">
+      ${ticks.map(v => `<line x1="${L}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${mkMoney(v)}</text>`).join("")}
+      ${rows.map((r, i) => (i % every || (i !== rows.length - 1 && rows.length - 1 - i < every)) && i !== rows.length - 1 ? "" : `<text x="${x(i)}" y="${H - 6}" text-anchor="${i === rows.length - 1 ? "end" : i === 0 ? "start" : "middle"}">${mkMonth(r.m)}</text>`).join("")}
+      <path d="${path("called")}" class="called"/><path d="${path("value")}" class="value"/>
+    </svg></figure>`;
+}
+
+function renderMock() {
+  const admin = Auth.isAdmin();
+  mockSec.hidden = !admin; if (mockNav) mockNav.hidden = !admin;
+  if (!admin) { mockSec.querySelector(".mk-body").innerHTML = ""; return; }
+  const today = new Date(), minStart = "1990-01", maxStart = "2099-12";
+  const rows = FundStore.mock().map(h => { const hit = FundStore.find(h.id); return { h, f: hit.fund, r: MockCalc.run(hit.fund, h, today) }; });
+  const body = mockSec.querySelector(".mk-body");
+  if (!rows.length) { body.innerHTML = `<p class="mk-empty">${t("mkEmpty")}</p>`; return; }
+
+  const sum = k => rows.reduce((a, x) => a + x.r[k], 0);
+  const commit = rows.reduce((a, x) => a + x.h.amount, 0), called = sum("called"), value = sum("value"), gain = value - called;
+  // the whole portfolio month by month: each holding's line, carried at its last figure after its own months end
+  const first = Math.min(...rows.map(x => x.r.start)), last = MockCalc.nowIdx(today), total = [];
+  for (let m = first; m <= last; m++) {
+    let c = 0, v = 0;
+    rows.forEach(({ r }) => { const s = r.series.filter(p => p.m <= m).at(-1); if (s) { c += s.called; v += s.value; } });
+    total.push({ m, called: c, value: v });
+  }
+  const opt = (list, cur, label) => list.map(v => `<option value="${v}"${v === cur ? " selected" : ""}>${label(v)}</option>`).join("");
+  body.innerHTML = `
+    <div class="mk-kpis">
+      <div><span>${t("mkCommit")}</span><b>${mkMoney(commit)}</b></div>
+      <div><span>${t("mkCalled")}</span><b>${mkMoney(called)}</b><small>${t("mkUncalled")(mkMoney(commit - called))}</small></div>
+      <div><span>${t("mkValue")}</span><b>${mkMoney(value)}</b></div>
+      <div><span>${t("mkGain")}</span><b class="${mkCls(gain)}">${mkPct(called > 0 ? (value / called - 1) * 100 : null)}</b><small>${mkSigned(gain)}</small></div>
+    </div>
+    ${mockChart(total)}
+    <div class="mk-scroll" tabindex="0" aria-label="${t("mkTitle")}"><table class="mk-tbl">
+      <tr><th>${t("mkFund")}</th><th>${t("mkCalled")}</th><th>${t("mkValue")}</th><th>${t("mkGain")}</th><th>${t("mkRet")}</th><th>${t("mkThrough")}</th>
+        <th class="mk-set">${t("mkAmount")}</th><th>${t("mkPerYear")}</th><th>${t("mkYears")}</th><th>${t("mkStart")}</th><th></th></tr>
+      ${rows.map(({ h, f, r }) => {
+        const lastCall = r.calls.at(-1), status = !r.hasData ? t("mkNoData") : r.through == null ? t("mkWaiting") : mkMonth(r.through);
+        return `<tr data-mk="${f.id}">
+          <td class="mk-name"><b>${f.name}</b><small>${t("mkPlan")(r.calls.length, mkMoney(r.each), 12 / h.perYear, mkMonth(r.start), mkMonth(lastCall))}${
+            r.next != null ? " · " + t("mkNext")(mkMonth(r.next)) : r.calls.length && lastCall <= last ? " · " + t("mkDone") : ""}</small></td>
+          <td>${mkMoney(r.called)}</td><td>${mkMoney(r.value)}</td>
+          <td class="${mkCls(r.gain)}">${mkSigned(r.gain)}</td><td class="${mkCls(r.ret || 0)}">${mkPct(r.ret)}</td>
+          <td class="mk-thru${r.through == null ? " wait" : ""}">${status}</td>
+          <td class="mk-set"><input type="number" name="amount" min="0.1" step="0.1" value="${h.amount}" aria-label="${t("mkAmount")}"></td>
+          <td><select name="perYear" aria-label="${t("mkPerYear")}">${opt(FundStore.MOCK_PER_YEAR, h.perYear, v => t("mkFreq")[v])}</select></td>
+          <td><select name="years" aria-label="${t("mkYears")}">${opt([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], h.years, v => t("mkYearsN")(v))}</select></td>
+          <td><input type="month" name="start" min="${minStart}" max="${maxStart}" value="${MockCalc.str(r.start)}" aria-label="${t("mkStart")}"></td>
+          <td><button class="mk-del" type="button" data-mkdel="${f.id}" title="${t("mkRemove")}" aria-label="${t("mkRemove")}">✕</button></td>
+        </tr>`;
+      }).join("")}
+    </table></div>
+    <p class="mk-note">${t("mkNote")}</p>`;
+}
+
+/* editing a holding: every change is saved and the section redrawn */
+mockSec.addEventListener("change", e => {
+  const row = e.target.closest("[data-mk]");
+  if (!row || !Auth.isAdmin()) return;
+  const id = row.dataset.mk, el = e.target;
+  if (needToken()) { renderMock(); return; }
+  if (el.name === "amount") { const v = Number(el.value); if (!(v > 0)) { renderMock(); return; } FundStore.updateMock(id, { amount: v }); }
+  if (el.name === "perYear") FundStore.updateMock(id, { perYear: Number(el.value) });
+  if (el.name === "years") FundStore.updateMock(id, { years: Number(el.value) });
+  if (el.name === "start") {
+    if (!/^\d{4}-\d{2}$/.test(el.value) || el.value < el.min || el.value > el.max) { renderMock(); return; }   // any month from 1990 to 2099
+    FundStore.updateMock(id, { start: el.value });
+  }
+  renderMock();
+});
+mockSec.addEventListener("click", e => {
+  const del = e.target.closest("[data-mkdel]");
+  if (del) toggleMock(del.dataset.mkdel);
+});
 </script>
 <script>
 /* ===== js/reorder.js ===== */

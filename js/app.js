@@ -125,6 +125,7 @@ function cardHTML(f,i){
     <div class="card-top${Auth.isAdmin()?" has-tools":""}">${FundStore.isFeatured(f.id)?`<span class="pick-wrap">${PICK_STAR}<em>${t("pickLabel")}</em></span>`:""}${Auth.isAdmin()?`<div class="card-tools">
         <button class="tool star${FundStore.isFeatured(f.id)?" on":""}" data-star="${f.id}" title="${t(FundStore.isFeatured(f.id)?"pickRemove":"pickAdd")}" aria-label="${t(FundStore.isFeatured(f.id)?"pickRemove":"pickAdd")}" aria-pressed="${FundStore.isFeatured(f.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"/></svg></button>
         ${tab!==FOCUS&&tabFunds().length>1?`<button class="tool grip" data-grip title="${t("reorder")}" aria-label="${t("reorder")}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="1.9"/><circle cx="16" cy="5" r="1.9"/><circle cx="8" cy="12" r="1.9"/><circle cx="16" cy="12" r="1.9"/><circle cx="8" cy="19" r="1.9"/><circle cx="16" cy="19" r="1.9"/></svg></button>`:""}
+        <button class="tool mk${FundStore.inMock(f.id)?" on":""}" data-mock="${f.id}" title="${t(FundStore.inMock(f.id)?"mkRemove":"mkAdd")}" aria-label="${t(FundStore.inMock(f.id)?"mkRemove":"mkAdd")}" aria-pressed="${FundStore.inMock(f.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8V9h5.2A8.5 8.5 0 0 0 15 3.8z"/></svg></button>
         <button class="tool" data-edit="${f.id}" title="${t("edit")}" aria-label="${t("edit")}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button>
         <button class="tool del" data-delfund="${f.id}" title="${t("del")}" aria-label="${t("del")}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
       </div>`:""}${stratTag(f)||anon()?"":`<span class="tag">${L(f.tag)}</span>`}${stratTag(f)?`<div class="tags"><span class="tag strat">${stratTag(f)}</span>${anon()?"":`<span class="tag">${L(f.tag)}</span>`}</div>`:""}<h3>${title(f)}</h3>${anon()?"":`<div class="mgr">${L(f.mgr)} · ${veh(f)}</div>`}</div>
@@ -224,6 +225,7 @@ function applyLang(){
   renderTabs();
   renderCards(true);
   if(openFund) openD(openFund);
+  if(window.renderMock) renderMock();                     // the admins' mock portfolio (js/mock.js)
   if(window.onLangChange) onLangChange();                 // lets account.js refresh login / admin controls
 }
 const langBox=document.getElementById("lang"), langBtn=document.getElementById("langBtn");
@@ -401,10 +403,11 @@ addEventListener("pointerup",()=>{
 scroller.addEventListener("click",e=>{if(justDragged){e.preventDefault();e.stopPropagation()}},true);
 
 /* Block trackpad swipe-to-go-back / forward (also covers Safari, which ignores overscroll-behavior for this).
-   Horizontal wheel movement is allowed only while the fund carousel can still scroll that way. */
+   Horizontal wheel movement is allowed only while the fund carousel, or the Mock Portfolio table, can still scroll
+   that way. */
 document.addEventListener("wheel",e=>{
   if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;            // vertical scrolling: leave alone
-  const sc=e.target.closest&&e.target.closest("#scroller");
+  const sc=e.target.closest&&e.target.closest("#scroller,.mk-scroll");
   if(sc){
     const max=sc.scrollWidth-sc.clientWidth;
     const canScroll=e.deltaX<0?sc.scrollLeft>0:sc.scrollLeft<max-1;
@@ -414,11 +417,18 @@ document.addEventListener("wheel",e=>{
 },{passive:false});
 
 /* keyboard: hold ← / → to slide continuously; Home / End jump */
-let keyDir=0, keyLoop=0, kv=0;
+let keyDir=0, keyLoop=0, kv=0, keyEl=scroller;
+/* The keys move whichever sideways-scrolling area is nearest the middle of the screen: the fund cards, or the
+   admins' Mock Portfolio table when it is wider than the page. */
+function keyTarget(){
+  const mid=innerHeight/2, gap=el=>{const r=el.getBoundingClientRect();return r.bottom<0||r.top>innerHeight?Infinity:Math.abs((r.top+r.bottom)/2-mid)};
+  const mk=document.querySelector("#mock:not([hidden]) .mk-scroll");
+  return mk&&mk.scrollWidth>mk.clientWidth+1&&gap(mk)<gap(scroller)?mk:scroller;
+}
 function keySlide(){                                    // held: steady speed; released: glide out
   if(keyDir) kv=keyDir*Math.max(Math.abs(kv),18); else kv*=0.9;
   if(Math.abs(kv)<0.5){kv=0;scroller.classList.remove("dragging");return}
-  scroller.scrollLeft+=kv; keyLoop=requestAnimationFrame(keySlide);
+  keyEl.scrollLeft+=kv; keyLoop=requestAnimationFrame(keySlide);
 }
 addEventListener("keydown",e=>{
   if(e.key==="Escape"){closeD();return}
@@ -426,10 +436,16 @@ addEventListener("keydown",e=>{
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
     e.preventDefault();
     const d=e.key==="ArrowRight"?1:-1;
-    if(keyDir!==d){keyDir=d;if(Math.sign(kv)!==d)kv=0;cancelAnimationFrame(glide);scroller.classList.add("dragging");cancelAnimationFrame(keyLoop);keySlide()}
+    if(keyDir!==d){
+      const el=keyTarget(); if(el!==keyEl){kv=0;keyEl=el}
+      keyDir=d;if(Math.sign(kv)!==d)kv=0;
+      if(keyEl===scroller){cancelAnimationFrame(glide);scroller.classList.add("dragging")}
+      cancelAnimationFrame(keyLoop);keySlide();
+    }
   }
-  if(e.key==="Home"&&document.activeElement===scroller){e.preventDefault();scroller.scrollTo({left:0,behavior:"smooth"})}
-  if(e.key==="End"&&document.activeElement===scroller){e.preventDefault();scroller.scrollTo({left:scroller.scrollWidth,behavior:"smooth"})}
+  const box=document.activeElement===scroller||document.activeElement.classList.contains("mk-scroll")?document.activeElement:null;
+  if(e.key==="Home"&&box){e.preventDefault();box.scrollTo({left:0,behavior:"smooth"})}
+  if(e.key==="End"&&box){e.preventDefault();box.scrollTo({left:box.scrollWidth,behavior:"smooth"})}
 });
 addEventListener("keyup",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft")keyDir=0});
 addEventListener("blur",()=>keyDir=0);
@@ -511,7 +527,7 @@ const classesOf=f=>{const c=f.classes&&(f.classes.head?f.classes:L(f.classes));r
 /* drawer */
 const drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim");
 let openFund=null;
-track.addEventListener("click",e=>{const b=e.target.closest(".more");if(b)openD(tabFunds()[b.dataset.n]);const s=e.target.closest("[data-star]");if(s)togglePick(s.dataset.star);const v=e.target.closest("[data-save]");if(v)toggleSave(v.dataset.save)});
+track.addEventListener("click",e=>{const b=e.target.closest(".more");if(b)openD(tabFunds()[b.dataset.n]);const s=e.target.closest("[data-star]");if(s)togglePick(s.dataset.star);const v=e.target.closest("[data-save]");if(v)toggleSave(v.dataset.save);const k=e.target.closest("[data-mock]");if(k)toggleMock(k.dataset.mock)});
 function openD(f){
   const keep=openFund===f?drawer.scrollTop:0; openFund=f;
   const rows=[...(f.hist||[]),...f.perf];
@@ -547,7 +563,7 @@ function openD(f){
     ${Auth.isAdmin()&&f.adminNote?`<div class="d-anote"><h4>${t("adminNoteHead")} <small>${t("adminNoteTag")}</small></h4><p>${f.adminNote}</p></div>`:""}
     <p class="note">${f.note&&!anon()?L(f.note)+" ":""}${t("past")}</p>
     <div class="d-save"><button class="btn ghost${MyFocus.has(f.id)?" on":""}" onclick="toggleSave('${f.id}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.6 6.5 20.5z"/></svg> ${t(MyFocus.has(f.id)?"saveRemove":"saveAdd")}</button></div>
-    ${Auth.isAdmin()?`<div class="d-admin"><button class="btn ghost" onclick="openEdit('${f.id}')">${t("edit")}</button><button class="btn ghost" onclick="togglePick('${f.id}')">${t(FundStore.isFeatured(f.id)?"pickRemove":"pickAdd")}</button>${f.custom?`<button class="btn ghost" onclick="translateNow('${f.id}')">${t(f.translated?"retranslate":"translate")}</button>`:""}<button class="btn danger" onclick="deleteFund('${f.id}')">${t("del")}</button></div>`:""}
+    ${Auth.isAdmin()?`<div class="d-admin"><button class="btn ghost" onclick="openEdit('${f.id}')">${t("edit")}</button><button class="btn ghost" onclick="togglePick('${f.id}')">${t(FundStore.isFeatured(f.id)?"pickRemove":"pickAdd")}</button><button class="btn ghost" onclick="toggleMock('${f.id}')">${t(FundStore.inMock(f.id)?"mkRemove":"mkAdd")}</button>${f.custom?`<button class="btn ghost" onclick="translateNow('${f.id}')">${t(f.translated?"retranslate":"translate")}</button>`:""}<button class="btn danger" onclick="deleteFund('${f.id}')">${t("del")}</button></div>`:""}
   </div>`;
   drawer.classList.add("on");scrim.classList.add("on");drawer.setAttribute("aria-hidden","false");drawer.scrollTop=keep;
 }
@@ -559,7 +575,7 @@ const navLinks=[...document.querySelectorAll(".links a[data-sec]")];
 function spy(){
   const line=innerHeight*0.4;
   let cur="about";
-  for(const a of navLinks){const el=document.getElementById(a.dataset.sec); if(el&&el.getBoundingClientRect().top<=line) cur=a.dataset.sec}
+  for(const a of navLinks){const el=document.getElementById(a.dataset.sec); if(el&&!el.hidden&&el.getBoundingClientRect().top<=line) cur=a.dataset.sec}
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) cur="disclosure";
   navLinks.forEach(a=>a.classList.toggle("on",a.dataset.sec===cur));
 }
