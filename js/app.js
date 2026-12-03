@@ -443,13 +443,20 @@ const moDecimals=v=>(String(v).split(".")[1]||"").length>1?2:1;
 function monthlySuspects(rows){
   return rows.filter(r=>r.t!=null&&r.m.every(v=>v!=null)&&Math.abs((r.m.reduce((a,v)=>a*(1+v/100),1)-1)*100-r.t)>0.15).map(r=>r.y);
 }
-/** A small picture of the table: one tiny cell per month, navy for gains and red for losses. */
+/* A year's row holds 12 monthly figures or 4 quarterly ones (`m` has 12 or 4 entries); one table can mix the two,
+   for example quarterly in the early years and monthly later. */
+const isQ=r=>r.m.length===4;
+/** Which kind of table this is: "monthlyTitle", "quarterlyTitle", or "mqTitle" when it holds both. */
+const moKind=rows=>rows.every(isQ)?"quarterlyTitle":rows.some(isQ)?"mqTitle":"monthlyTitle";
+/** A small picture of the table: one tiny cell per month (a wide one per quarter), navy for gains and red for losses. */
 function monthlyThumb(rows){
-  const show=rows.slice(-14), peak=Math.max(1,...show.flatMap(r=>r.m.filter(v=>v!=null).map(Math.abs)).map(v=>Math.min(v,5)));
-  const cells=show.map((r,y)=>r.m.map((v,x)=>v==null?"":`<rect x="${x*7}" y="${y*5}" width="6" height="4" fill="${v<0?"#b4443a":"#1A2445"}" opacity="${(0.25+0.75*Math.min(Math.abs(v),5)/peak).toFixed(2)}"/>`).join("")).join("");
+  const show=rows.slice(-14), peak=Math.max(1,...show.flatMap(r=>r.m.filter(v=>v!=null).map(v=>Math.abs(isQ(r)?v/3:v))).map(v=>Math.min(v,5)));
+  const cells=show.map((r,y)=>{const q=isQ(r);return r.m.map((v,x)=>{if(v==null)return "";const a=Math.min(Math.abs(q?v/3:v),5);
+    return `<rect x="${x*(q?21:7)}" y="${y*5}" width="${q?20:6}" height="4" fill="${v<0?"#b4443a":"#1A2445"}" opacity="${(0.25+0.75*a/peak).toFixed(2)}"/>`}).join("")}).join("");
   return `<svg class="mo-pic" viewBox="0 0 83 ${show.length*5-1}" width="83" height="${show.length*5-1}" aria-hidden="true">${cells}</svg>`;
 }
 const monthNames=()=>zh()?MON.map((_,i)=>`${i+1}月`):MON;
+const QTR=["Q1","Q2","Q3","Q4"];
 /* Windows (Add Fund, Edit, the monthly table) open with a fade while the panel rises, and close the same way.
    Opening is pure CSS (it plays whenever `hidden` is removed); closing keeps the window on screen for the length of
    the fade-out (class "closing"), then sets `hidden`. */
@@ -466,11 +473,13 @@ const moModal=document.getElementById("monthlyModal");
 let moFund=null;
 function openMonthly(id){
   const hit=FundStore.find(id); if(!hit||!hit.fund.monthly) return;
-  const f=moFund=hit.fund, rows=f.monthly, bad=Auth.isAdmin()?monthlySuspects(rows):[];
-  document.getElementById("moTitle").innerHTML=`${t("monthlyTitle")}<small>${title(f)}</small>`;
-  document.getElementById("moTable").innerHTML=`<table class="mo"><tr><th>${t("moYear")}</th>${monthNames().map(m=>`<th>${m}</th>`).join("")}<th>${t("moTotal")}</th></tr>${
-    rows.map(r=>`<tr${bad.includes(r.y)?' class="check"':""}><td>${r.y}</td>${r.m.map(v=>`<td class="${v<0?"neg":""}">${moNum(v,2)}</td>`).join("")}<td class="${r.t<0?"neg":""}">${moNum(r.t,r.t==null?1:moDecimals(r.t))}</td></tr>`).join("")}</table>`;
-  document.getElementById("moNote").textContent=(bad.length?t("moCheck")(bad.join(", "))+" ":"")+t("past");
+  const f=moFund=hit.fund, rows=f.monthly, bad=Auth.isAdmin()?monthlySuspects(rows):[], kind=moKind(rows), allQ=kind==="quarterlyTitle";
+  // quarterly years in a monthly table: each quarter spans its three month columns
+  const cellsOf=r=>r.m.map(v=>`<td class="${v<0?"neg":""}${isQ(r)&&!allQ?" q":""}"${isQ(r)&&!allQ?' colspan="3"':""}>${moNum(v,2)}</td>`).join("");
+  document.getElementById("moTitle").innerHTML=`${t(kind)}<small>${title(f)}</small>`;
+  document.getElementById("moTable").innerHTML=`<table class="mo${allQ?" qtr":""}"><tr><th>${t("moYear")}</th>${(allQ?QTR:monthNames()).map(m=>`<th>${m}</th>`).join("")}<th>${t("moTotal")}</th></tr>${
+    rows.map(r=>`<tr${bad.includes(r.y)?' class="check"':""}><td>${r.y}</td>${cellsOf(r)}<td class="${r.t<0?"neg":""}">${moNum(r.t,r.t==null?1:moDecimals(r.t))}</td></tr>`).join("")}</table>`;
+  document.getElementById("moNote").textContent=(bad.length?t("moCheck")(bad.join(", "))+" ":"")+(kind==="mqTitle"?t("moQNote")+" ":"")+t("past");
   setModal(moModal,true); document.body.classList.add("modal-open"); moModal.scrollTop=0;
 }
 function closeMonthly(){ if(moModal.hidden) return; setModal(moModal,false); moFund=null; document.body.classList.remove("modal-open") }
@@ -481,11 +490,15 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&!moModal.hidden){e.stopImmed
 document.getElementById("moDownload").onclick=()=>{
   if(!moFund) return;
   const cell=v=>v==null?"":String(v);
-  const csv=[["Year",...MON,"Total"].join(","),...moFund.monthly.map(r=>[r.y,...r.m.map(cell),cell(r.t)].join(","))].join("\r\n");
+  // monthly columns, quarterly columns, or both (a quarterly year leaves the month columns empty, and the other way round)
+  const rows=moFund.monthly, hasM=rows.some(r=>!isQ(r)), hasQ=rows.some(isQ);
+  const head=["Year",...(hasM?MON:[]),...(hasQ?QTR:[]),"Total"];
+  const line=r=>[r.y,...(hasM?(isQ(r)?Array(12).fill(null):r.m):[]),...(hasQ?(isQ(r)?r.m:Array(4).fill(null)):[]),r.t].map((v,i)=>i?cell(v):v);
+  const csv=[head.join(","),...rows.map(r=>line(r).join(","))].join("\r\n");
   const slug=document.getElementById("moTitle").querySelector("small").textContent.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}));
-  a.download=`monthly-returns${slug?"-"+slug:""}.csv`;
+  a.download=`${hasM?"monthly":"quarterly"}-returns${slug?"-"+slug:""}.csv`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 
@@ -512,7 +525,7 @@ function openD(f){
   const vintBlock=V?`<h4>${t(sib?"vintHeadSib":"vintHead")}</h4><p class="perf-cap">${t(sib?"vintCapSib":"vintCap")}</p>${vintBars(f,V,true)}
     <table class="perf vint-tbl"><tr><th>${t("vintFund")}</th><th>${t("vintYear")}</th><th>${t("vintIrr")}</th>${hasX?`<th>${t("vintX")}</th>`:""}${hasD?"<th>DPI</th>":""}</tr>${V.map(v=>`<tr${v.live?' class="live"':""}><td>${esc(R(f,v.n))}${v.live?` <small>${t("vintLiveTag")}</small>`:""}</td><td>${v.y}</td><td class="${v.irr>=0?"pos":"neg"}">${pct1(v.irr)}</td>${hasX?`<td>${v.x!=null?xs(v.x):"—"}</td>`:""}${hasD?`<td>${v.dpi!=null?xs(v.dpi):"—"}</td>`:""}</tr>`).join("")}</table>`:"";
   const mo=f.monthly&&f.monthly.length?f.monthly:null;
-  const monthlyBlock=mo?`<button class="mo-thumb" type="button" onclick="openMonthly('${f.id}')">${monthlyThumb(mo)}<span><b>${t("monthlyTitle")}</b><small>${mo[0].y}${mo.length>1?" – "+mo.at(-1).y:""} · ${t("monthlyOpen")}</small></span>
+  const monthlyBlock=mo?`<button class="mo-thumb" type="button" onclick="openMonthly('${f.id}')">${monthlyThumb(mo)}<span><b>${t(moKind(mo))}</b><small>${mo[0].y}${mo.length>1?" – "+mo.at(-1).y:""} · ${t("monthlyOpen")}</small></span>
       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>`:"";
   const cls=classesOf(f);
   const liqText=`<h4>${t("liqTerms")}</h4><p>${f.liqFull?R(f,L(f.liqFull)):t("dailyFull")}</p>`;

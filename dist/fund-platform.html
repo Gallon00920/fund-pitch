@@ -426,6 +426,10 @@ table.mo th:first-child,table.mo td:first-child{text-align:left;font-weight:600;
 table.mo th:last-child,table.mo td:last-child{font-weight:600;background:#f6f6f9;padding-right:10px}
 table.mo td.neg{color:var(--neg)}
 table.mo tr.check td:first-child::after{content:" ⚠";color:#b7791f}
+/* a quarterly year inside a monthly table: each figure spans its three months, centred on a light band */
+table.mo td.q{text-align:center;background:#fafbfd;border-left:1px solid #eef0f5}
+/* a table that is quarterly throughout: four wide columns */
+table.mo.qtr th:not(:first-child):not(:last-child),table.mo.qtr td:not(:first-child):not(:last-child){width:18%}
 .mo-note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:14px}
 .mo-field>span,.im-mo>span{display:block;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 .mo-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -1357,6 +1361,31 @@ Object.assign(UI.tc,{vintTitle:"各期基金淨 IRR",vintTable:"前序基金",vi
   efVint:"前序基金 (新發基金適用；每行一隻，選填)",
   efVintHelp:"基金, 年份: 淨 IRR / 倍數 / DPI，尚未結束的加 \"investing\"。例如：  Kreos IV, 2012: 11.1 / 1.32x / DPI 1.23x    Kreos VII, 2022: 17.0 / 1.31x investing",
   efErrVint:n=>`請檢查前序基金第 ${n} 行：格式如  Kreos IV, 2012: 11.1 / 1.32x  (倍數、DPI 及 investing 可省略)。`});
+/* the returns table can be monthly, quarterly, or both (year by year) */
+Object.assign(UI.en,{quarterlyTitle:"Quarterly Returns",mqTitle:"Monthly & Quarterly Returns",
+  moQNote:"Years with one figure per three months are quarterly returns.",
+  moBoxTitle:"Monthly or quarterly returns table (optional)",moNone:"No monthly or quarterly table yet.",
+  moHelp:"One year per line: the year, then Jan to Dec (monthly) or Q1 to Q4 (quarterly), then the year total. Monthly and quarterly years can be mixed. Write - for an empty cell. Choose a picture to fill this box, then correct any figure here. Rows pasted from Excel work too.",
+  moErrLine:y=>`Check the returns table line starting with "${y}": it needs a year, then 12 monthly or 4 quarterly figures, then the year total, with - for an empty cell, and each year only once.`,
+  moCheck:y=>`Check ${y} against the picture: the months or quarters do not add up to the year total.`,
+  moDropHint:"A monthly or quarterly returns table, or a share class table (fees and liquidity). Claude reads it and fills the matching box. PNG, JPEG, WebP or GIF under 4.5 MB; Ctrl+V pastes a screenshot.",
+  moErr_notable:"No monthly or quarterly returns table, or share class table, was found in this picture."});
+Object.assign(UI.sc,{quarterlyTitle:"季度回报",mqTitle:"月度及季度回报",
+  moQNote:"每三个月一个数字的年份为季度回报。",
+  moBoxTitle:"月度或季度回报表 (可选)",moNone:"尚无月度或季度回报表。",
+  moHelp:"每行一个年度：年份，然后 1月至12月 (月度) 或 Q1 至 Q4 (季度)，最后为全年回报。月度与季度年份可混合填写。空白单元格请写 - 。选择图片可自动填入，之后可在此修改任何数字，也可直接粘贴 Excel 行。",
+  moErrLine:y=>`请检查回报表中以“${y}”开头的一行：需要年份、12 个月度或 4 个季度数字，以及全年数字，空白单元格写 - ，且每个年份只能出现一次。`,
+  moCheck:y=>`请对照图片核对 ${y}：各月或各季回报与全年数字不一致。`,
+  moDropHint:"月度或季度回报表，或份额类别表 (费用与流动性)。Claude 读取后填入对应的框。PNG、JPEG、WebP 或 GIF，4.5 MB 以下；可用 Ctrl+V 粘贴截图。",
+  moErr_notable:"图片中未找到月度或季度回报表，也未找到份额类别表。"});
+Object.assign(UI.tc,{quarterlyTitle:"季度回報",mqTitle:"月度及季度回報",
+  moQNote:"每三個月一個數字的年份為季度回報。",
+  moBoxTitle:"月度或季度回報表 (可選)",moNone:"尚無月度或季度回報表。",
+  moHelp:"每行一個年度：年份，然後 1月至12月 (月度) 或 Q1 至 Q4 (季度)，最後為全年回報。月度與季度年份可混合填寫。空白儲存格請寫 - 。選擇圖片可自動填入，之後可在此修改任何數字，也可直接貼上 Excel 列。",
+  moErrLine:y=>`請檢查回報表中以「${y}」開頭的一行：需要年份、12 個月度或 4 個季度數字，以及全年數字，空白儲存格寫 - ，且每個年份只能出現一次。`,
+  moCheck:y=>`請對照圖片核對 ${y}：各月或各季回報與全年數字不一致。`,
+  moDropHint:"月度或季度回報表，或份額類別表 (費用與流動性)。Claude 讀取後填入對應的框。PNG、JPEG、WebP 或 GIF，4.5 MB 以下；可用 Ctrl+V 貼上截圖。",
+  moErr_notable:"圖片中未找到月度或季度回報表，也未找到份額類別表。"});
 /* admin notes: written in Edit Fund, shown in View Fund to admins only */
 Object.assign(UI.en,{adminNoteHead:"Admin Notes",adminNoteTag:"Only admins see this",efAdminNote:"Admin notes (only admins see these, optional)",
   efAdminNoteHelp:"Your team's own notes on this fund: views, follow-ups, meeting points. Investors never see them on the site."});
@@ -2388,13 +2417,20 @@ const moDecimals=v=>(String(v).split(".")[1]||"").length>1?2:1;
 function monthlySuspects(rows){
   return rows.filter(r=>r.t!=null&&r.m.every(v=>v!=null)&&Math.abs((r.m.reduce((a,v)=>a*(1+v/100),1)-1)*100-r.t)>0.15).map(r=>r.y);
 }
-/** A small picture of the table: one tiny cell per month, navy for gains and red for losses. */
+/* A year's row holds 12 monthly figures or 4 quarterly ones (`m` has 12 or 4 entries); one table can mix the two,
+   for example quarterly in the early years and monthly later. */
+const isQ=r=>r.m.length===4;
+/** Which kind of table this is: "monthlyTitle", "quarterlyTitle", or "mqTitle" when it holds both. */
+const moKind=rows=>rows.every(isQ)?"quarterlyTitle":rows.some(isQ)?"mqTitle":"monthlyTitle";
+/** A small picture of the table: one tiny cell per month (a wide one per quarter), navy for gains and red for losses. */
 function monthlyThumb(rows){
-  const show=rows.slice(-14), peak=Math.max(1,...show.flatMap(r=>r.m.filter(v=>v!=null).map(Math.abs)).map(v=>Math.min(v,5)));
-  const cells=show.map((r,y)=>r.m.map((v,x)=>v==null?"":`<rect x="${x*7}" y="${y*5}" width="6" height="4" fill="${v<0?"#b4443a":"#1A2445"}" opacity="${(0.25+0.75*Math.min(Math.abs(v),5)/peak).toFixed(2)}"/>`).join("")).join("");
+  const show=rows.slice(-14), peak=Math.max(1,...show.flatMap(r=>r.m.filter(v=>v!=null).map(v=>Math.abs(isQ(r)?v/3:v))).map(v=>Math.min(v,5)));
+  const cells=show.map((r,y)=>{const q=isQ(r);return r.m.map((v,x)=>{if(v==null)return "";const a=Math.min(Math.abs(q?v/3:v),5);
+    return `<rect x="${x*(q?21:7)}" y="${y*5}" width="${q?20:6}" height="4" fill="${v<0?"#b4443a":"#1A2445"}" opacity="${(0.25+0.75*a/peak).toFixed(2)}"/>`}).join("")}).join("");
   return `<svg class="mo-pic" viewBox="0 0 83 ${show.length*5-1}" width="83" height="${show.length*5-1}" aria-hidden="true">${cells}</svg>`;
 }
 const monthNames=()=>zh()?MON.map((_,i)=>`${i+1}月`):MON;
+const QTR=["Q1","Q2","Q3","Q4"];
 /* Windows (Add Fund, Edit, the monthly table) open with a fade while the panel rises, and close the same way.
    Opening is pure CSS (it plays whenever `hidden` is removed); closing keeps the window on screen for the length of
    the fade-out (class "closing"), then sets `hidden`. */
@@ -2411,11 +2447,13 @@ const moModal=document.getElementById("monthlyModal");
 let moFund=null;
 function openMonthly(id){
   const hit=FundStore.find(id); if(!hit||!hit.fund.monthly) return;
-  const f=moFund=hit.fund, rows=f.monthly, bad=Auth.isAdmin()?monthlySuspects(rows):[];
-  document.getElementById("moTitle").innerHTML=`${t("monthlyTitle")}<small>${title(f)}</small>`;
-  document.getElementById("moTable").innerHTML=`<table class="mo"><tr><th>${t("moYear")}</th>${monthNames().map(m=>`<th>${m}</th>`).join("")}<th>${t("moTotal")}</th></tr>${
-    rows.map(r=>`<tr${bad.includes(r.y)?' class="check"':""}><td>${r.y}</td>${r.m.map(v=>`<td class="${v<0?"neg":""}">${moNum(v,2)}</td>`).join("")}<td class="${r.t<0?"neg":""}">${moNum(r.t,r.t==null?1:moDecimals(r.t))}</td></tr>`).join("")}</table>`;
-  document.getElementById("moNote").textContent=(bad.length?t("moCheck")(bad.join(", "))+" ":"")+t("past");
+  const f=moFund=hit.fund, rows=f.monthly, bad=Auth.isAdmin()?monthlySuspects(rows):[], kind=moKind(rows), allQ=kind==="quarterlyTitle";
+  // quarterly years in a monthly table: each quarter spans its three month columns
+  const cellsOf=r=>r.m.map(v=>`<td class="${v<0?"neg":""}${isQ(r)&&!allQ?" q":""}"${isQ(r)&&!allQ?' colspan="3"':""}>${moNum(v,2)}</td>`).join("");
+  document.getElementById("moTitle").innerHTML=`${t(kind)}<small>${title(f)}</small>`;
+  document.getElementById("moTable").innerHTML=`<table class="mo${allQ?" qtr":""}"><tr><th>${t("moYear")}</th>${(allQ?QTR:monthNames()).map(m=>`<th>${m}</th>`).join("")}<th>${t("moTotal")}</th></tr>${
+    rows.map(r=>`<tr${bad.includes(r.y)?' class="check"':""}><td>${r.y}</td>${cellsOf(r)}<td class="${r.t<0?"neg":""}">${moNum(r.t,r.t==null?1:moDecimals(r.t))}</td></tr>`).join("")}</table>`;
+  document.getElementById("moNote").textContent=(bad.length?t("moCheck")(bad.join(", "))+" ":"")+(kind==="mqTitle"?t("moQNote")+" ":"")+t("past");
   setModal(moModal,true); document.body.classList.add("modal-open"); moModal.scrollTop=0;
 }
 function closeMonthly(){ if(moModal.hidden) return; setModal(moModal,false); moFund=null; document.body.classList.remove("modal-open") }
@@ -2426,11 +2464,15 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&!moModal.hidden){e.stopImmed
 document.getElementById("moDownload").onclick=()=>{
   if(!moFund) return;
   const cell=v=>v==null?"":String(v);
-  const csv=[["Year",...MON,"Total"].join(","),...moFund.monthly.map(r=>[r.y,...r.m.map(cell),cell(r.t)].join(","))].join("\r\n");
+  // monthly columns, quarterly columns, or both (a quarterly year leaves the month columns empty, and the other way round)
+  const rows=moFund.monthly, hasM=rows.some(r=>!isQ(r)), hasQ=rows.some(isQ);
+  const head=["Year",...(hasM?MON:[]),...(hasQ?QTR:[]),"Total"];
+  const line=r=>[r.y,...(hasM?(isQ(r)?Array(12).fill(null):r.m):[]),...(hasQ?(isQ(r)?r.m:Array(4).fill(null)):[]),r.t].map((v,i)=>i?cell(v):v);
+  const csv=[head.join(","),...rows.map(r=>line(r).join(","))].join("\r\n");
   const slug=document.getElementById("moTitle").querySelector("small").textContent.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}));
-  a.download=`monthly-returns${slug?"-"+slug:""}.csv`;
+  a.download=`${hasM?"monthly":"quarterly"}-returns${slug?"-"+slug:""}.csv`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 
@@ -2457,7 +2499,7 @@ function openD(f){
   const vintBlock=V?`<h4>${t(sib?"vintHeadSib":"vintHead")}</h4><p class="perf-cap">${t(sib?"vintCapSib":"vintCap")}</p>${vintBars(f,V,true)}
     <table class="perf vint-tbl"><tr><th>${t("vintFund")}</th><th>${t("vintYear")}</th><th>${t("vintIrr")}</th>${hasX?`<th>${t("vintX")}</th>`:""}${hasD?"<th>DPI</th>":""}</tr>${V.map(v=>`<tr${v.live?' class="live"':""}><td>${esc(R(f,v.n))}${v.live?` <small>${t("vintLiveTag")}</small>`:""}</td><td>${v.y}</td><td class="${v.irr>=0?"pos":"neg"}">${pct1(v.irr)}</td>${hasX?`<td>${v.x!=null?xs(v.x):"—"}</td>`:""}${hasD?`<td>${v.dpi!=null?xs(v.dpi):"—"}</td>`:""}</tr>`).join("")}</table>`:"";
   const mo=f.monthly&&f.monthly.length?f.monthly:null;
-  const monthlyBlock=mo?`<button class="mo-thumb" type="button" onclick="openMonthly('${f.id}')">${monthlyThumb(mo)}<span><b>${t("monthlyTitle")}</b><small>${mo[0].y}${mo.length>1?" – "+mo.at(-1).y:""} · ${t("monthlyOpen")}</small></span>
+  const monthlyBlock=mo?`<button class="mo-thumb" type="button" onclick="openMonthly('${f.id}')">${monthlyThumb(mo)}<span><b>${t(moKind(mo))}</b><small>${mo[0].y}${mo.length>1?" – "+mo.at(-1).y:""} · ${t("monthlyOpen")}</small></span>
       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>`:"";
   const cls=classesOf(f);
   const liqText=`<h4>${t("liqTerms")}</h4><p>${f.liqFull?R(f,L(f.liqFull)):t("dailyFull")}</p>`;
@@ -2941,13 +2983,20 @@ async function readFundPicture(file, statusEl) {
   } finally { monthlyBusy--; }
 }
 /* The table is edited as text, one year per line (the same idea as "Returns by period" in Edit):
-     2020    0.84   -0.37  -21.80   ...   -12.9
-   year, twelve months (Jan first), then the year total; "-" stands for an empty cell. Rows pasted from Excel work too. */
+     2020    0.84   -0.37  -21.80   ...   -12.9        monthly: year, twelve months (Jan first), then the year total
+     2018    2.10    1.85   -0.40   3.02    6.7        quarterly: year, Q1 to Q4, then the year total
+   "-" stands for an empty cell; the two kinds can be mixed year by year. Rows pasted from Excel work too. */
 const moCellText = (v, d) => v == null ? "-" : v.toFixed(Math.max(d, (String(v).split(".")[1] || "").length));
 function monthlyText(rows) {
   if (!rows || !rows.length) return "";
   const line = cells => cells.map((c, i) => i ? String(c).padStart(6) : String(c).padEnd(4)).join(" ");   // always a space between figures
-  return [line(["Year", ...MON, "Total"]), ...rows.map(r => line([r.y, ...r.m.map(v => moCellText(v, 2)), moCellText(r.t, 1)]))].join("\n");
+  const out = [];
+  rows.forEach((r, i) => {                                   // a heading wherever the table switches between monthly and quarterly
+    const q = r.m.length === 4;
+    if (!i || q !== (rows[i - 1].m.length === 4)) out.push(line(["Year", ...(q ? ["Q1", "Q2", "Q3", "Q4"] : MON), "Total"]));
+    out.push(line([r.y, ...r.m.map(v => moCellText(v, 2)), moCellText(r.t, 1)]));
+  });
+  return out.join("\n");
 }
 /** Text -> { rows } (empty list for no table), or { bad: "2020" } naming the first line that cannot be read. */
 function parseMonthlyText(text) {
@@ -2959,7 +3008,9 @@ function parseMonthlyText(text) {
     if (!head) return bad;
     const year = head[1], rest = head[2];                     // the year, then the cells: tab, comma or space separated
     const cells = (rest.includes("\t") ? rest.split("\t") : /[,;，；]/.test(rest) ? rest.split(/[,;，；]/) : rest.trim().split(/\s+/)).map(c => c.trim());
-    if (!/^(19|20)\d{2}$/.test(year) || rows[year] || cells.length < 12 || cells.length > 13) return bad;
+    // 12 months (+ total) or 4 quarters (+ total)
+    const n = cells.length >= 12 && cells.length <= 13 ? 12 : cells.length >= 4 && cells.length <= 5 ? 4 : 0;
+    if (!/^(19|20)\d{2}$/.test(year) || rows[year] || !n) return bad;
     const nums = [];
     for (const c of cells) {
       const neg = /^\(.*\)$/.test(c), s = c.replace(/[()%\s]/g, "").replace(/[−–]/g, "-");
@@ -2967,7 +3018,7 @@ function parseMonthlyText(text) {
       if (!/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(s)) return bad;
       nums.push(neg ? -Math.abs(+s) : +s);
     }
-    if (nums.some(v => v != null)) rows[year] = { y: year, m: nums.slice(0, 12), t: nums.length > 12 ? nums[12] : null };
+    if (nums.some(v => v != null)) rows[year] = { y: year, m: nums.slice(0, n), t: nums.length > n ? nums[n] : null };
   }
   return { rows: Object.keys(rows).sort().map(y => rows[y]) };
 }

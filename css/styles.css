@@ -417,6 +417,10 @@ table.mo th:first-child,table.mo td:first-child{text-align:left;font-weight:600;
 table.mo th:last-child,table.mo td:last-child{font-weight:600;background:#f6f6f9;padding-right:10px}
 table.mo td.neg{color:var(--neg)}
 table.mo tr.check td:first-child::after{content:" ⚠";color:#b7791f}
+/* a quarterly year inside a monthly table: each figure spans its three months, centred on a light band */
+table.mo td.q{text-align:center;background:#fafbfd;border-left:1px solid #eef0f5}
+/* a table that is quarterly throughout: four wide columns */
+table.mo.qtr th:not(:first-child):not(:last-child),table.mo.qtr td:not(:first-child):not(:last-child){width:18%}
 .mo-note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:14px}
 .mo-field>span,.im-mo>span{display:block;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
 .mo-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}

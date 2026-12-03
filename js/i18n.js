@@ -508,6 +508,31 @@ Object.assign(UI.tc,{vintTitle:"各期基金淨 IRR",vintTable:"前序基金",vi
   efVint:"前序基金 (新發基金適用；每行一隻，選填)",
   efVintHelp:"基金, 年份: 淨 IRR / 倍數 / DPI，尚未結束的加 \"investing\"。例如：  Kreos IV, 2012: 11.1 / 1.32x / DPI 1.23x    Kreos VII, 2022: 17.0 / 1.31x investing",
   efErrVint:n=>`請檢查前序基金第 ${n} 行：格式如  Kreos IV, 2012: 11.1 / 1.32x  (倍數、DPI 及 investing 可省略)。`});
+/* the returns table can be monthly, quarterly, or both (year by year) */
+Object.assign(UI.en,{quarterlyTitle:"Quarterly Returns",mqTitle:"Monthly & Quarterly Returns",
+  moQNote:"Years with one figure per three months are quarterly returns.",
+  moBoxTitle:"Monthly or quarterly returns table (optional)",moNone:"No monthly or quarterly table yet.",
+  moHelp:"One year per line: the year, then Jan to Dec (monthly) or Q1 to Q4 (quarterly), then the year total. Monthly and quarterly years can be mixed. Write - for an empty cell. Choose a picture to fill this box, then correct any figure here. Rows pasted from Excel work too.",
+  moErrLine:y=>`Check the returns table line starting with "${y}": it needs a year, then 12 monthly or 4 quarterly figures, then the year total, with - for an empty cell, and each year only once.`,
+  moCheck:y=>`Check ${y} against the picture: the months or quarters do not add up to the year total.`,
+  moDropHint:"A monthly or quarterly returns table, or a share class table (fees and liquidity). Claude reads it and fills the matching box. PNG, JPEG, WebP or GIF under 4.5 MB; Ctrl+V pastes a screenshot.",
+  moErr_notable:"No monthly or quarterly returns table, or share class table, was found in this picture."});
+Object.assign(UI.sc,{quarterlyTitle:"季度回报",mqTitle:"月度及季度回报",
+  moQNote:"每三个月一个数字的年份为季度回报。",
+  moBoxTitle:"月度或季度回报表 (可选)",moNone:"尚无月度或季度回报表。",
+  moHelp:"每行一个年度：年份，然后 1月至12月 (月度) 或 Q1 至 Q4 (季度)，最后为全年回报。月度与季度年份可混合填写。空白单元格请写 - 。选择图片可自动填入，之后可在此修改任何数字，也可直接粘贴 Excel 行。",
+  moErrLine:y=>`请检查回报表中以“${y}”开头的一行：需要年份、12 个月度或 4 个季度数字，以及全年数字，空白单元格写 - ，且每个年份只能出现一次。`,
+  moCheck:y=>`请对照图片核对 ${y}：各月或各季回报与全年数字不一致。`,
+  moDropHint:"月度或季度回报表，或份额类别表 (费用与流动性)。Claude 读取后填入对应的框。PNG、JPEG、WebP 或 GIF，4.5 MB 以下；可用 Ctrl+V 粘贴截图。",
+  moErr_notable:"图片中未找到月度或季度回报表，也未找到份额类别表。"});
+Object.assign(UI.tc,{quarterlyTitle:"季度回報",mqTitle:"月度及季度回報",
+  moQNote:"每三個月一個數字的年份為季度回報。",
+  moBoxTitle:"月度或季度回報表 (可選)",moNone:"尚無月度或季度回報表。",
+  moHelp:"每行一個年度：年份，然後 1月至12月 (月度) 或 Q1 至 Q4 (季度)，最後為全年回報。月度與季度年份可混合填寫。空白儲存格請寫 - 。選擇圖片可自動填入，之後可在此修改任何數字，也可直接貼上 Excel 列。",
+  moErrLine:y=>`請檢查回報表中以「${y}」開頭的一行：需要年份、12 個月度或 4 個季度數字，以及全年數字，空白儲存格寫 - ，且每個年份只能出現一次。`,
+  moCheck:y=>`請對照圖片核對 ${y}：各月或各季回報與全年數字不一致。`,
+  moDropHint:"月度或季度回報表，或份額類別表 (費用與流動性)。Claude 讀取後填入對應的框。PNG、JPEG、WebP 或 GIF，4.5 MB 以下；可用 Ctrl+V 貼上截圖。",
+  moErr_notable:"圖片中未找到月度或季度回報表，也未找到份額類別表。"});
 /* admin notes: written in Edit Fund, shown in View Fund to admins only */
 Object.assign(UI.en,{adminNoteHead:"Admin Notes",adminNoteTag:"Only admins see this",efAdminNote:"Admin notes (only admins see these, optional)",
   efAdminNoteHelp:"Your team's own notes on this fund: views, follow-ups, meeting points. Investors never see them on the site."});

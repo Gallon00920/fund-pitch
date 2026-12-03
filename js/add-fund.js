@@ -124,13 +124,20 @@ async function readFundPicture(file, statusEl) {
   } finally { monthlyBusy--; }
 }
 /* The table is edited as text, one year per line (the same idea as "Returns by period" in Edit):
-     2020    0.84   -0.37  -21.80   ...   -12.9
-   year, twelve months (Jan first), then the year total; "-" stands for an empty cell. Rows pasted from Excel work too. */
+     2020    0.84   -0.37  -21.80   ...   -12.9        monthly: year, twelve months (Jan first), then the year total
+     2018    2.10    1.85   -0.40   3.02    6.7        quarterly: year, Q1 to Q4, then the year total
+   "-" stands for an empty cell; the two kinds can be mixed year by year. Rows pasted from Excel work too. */
 const moCellText = (v, d) => v == null ? "-" : v.toFixed(Math.max(d, (String(v).split(".")[1] || "").length));
 function monthlyText(rows) {
   if (!rows || !rows.length) return "";
   const line = cells => cells.map((c, i) => i ? String(c).padStart(6) : String(c).padEnd(4)).join(" ");   // always a space between figures
-  return [line(["Year", ...MON, "Total"]), ...rows.map(r => line([r.y, ...r.m.map(v => moCellText(v, 2)), moCellText(r.t, 1)]))].join("\n");
+  const out = [];
+  rows.forEach((r, i) => {                                   // a heading wherever the table switches between monthly and quarterly
+    const q = r.m.length === 4;
+    if (!i || q !== (rows[i - 1].m.length === 4)) out.push(line(["Year", ...(q ? ["Q1", "Q2", "Q3", "Q4"] : MON), "Total"]));
+    out.push(line([r.y, ...r.m.map(v => moCellText(v, 2)), moCellText(r.t, 1)]));
+  });
+  return out.join("\n");
 }
 /** Text -> { rows } (empty list for no table), or { bad: "2020" } naming the first line that cannot be read. */
 function parseMonthlyText(text) {
@@ -142,7 +149,9 @@ function parseMonthlyText(text) {
     if (!head) return bad;
     const year = head[1], rest = head[2];                     // the year, then the cells: tab, comma or space separated
     const cells = (rest.includes("\t") ? rest.split("\t") : /[,;，；]/.test(rest) ? rest.split(/[,;，；]/) : rest.trim().split(/\s+/)).map(c => c.trim());
-    if (!/^(19|20)\d{2}$/.test(year) || rows[year] || cells.length < 12 || cells.length > 13) return bad;
+    // 12 months (+ total) or 4 quarters (+ total)
+    const n = cells.length >= 12 && cells.length <= 13 ? 12 : cells.length >= 4 && cells.length <= 5 ? 4 : 0;
+    if (!/^(19|20)\d{2}$/.test(year) || rows[year] || !n) return bad;
     const nums = [];
     for (const c of cells) {
       const neg = /^\(.*\)$/.test(c), s = c.replace(/[()%\s]/g, "").replace(/[−–]/g, "-");
@@ -150,7 +159,7 @@ function parseMonthlyText(text) {
       if (!/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(s)) return bad;
       nums.push(neg ? -Math.abs(+s) : +s);
     }
-    if (nums.some(v => v != null)) rows[year] = { y: year, m: nums.slice(0, 12), t: nums.length > 12 ? nums[12] : null };
+    if (nums.some(v => v != null)) rows[year] = { y: year, m: nums.slice(0, n), t: nums.length > n ? nums[n] : null };
   }
   return { rows: Object.keys(rows).sort().map(y => rows[y]) };
 }

@@ -2,7 +2,7 @@
 
 Used by server.py (POST /api/picture) when an admin gives a fund a picture. Two kinds of table are understood:
 
-- a monthly-returns table (a row per year, twelve months and a year total): returned as numbers;
+- a monthly or quarterly returns table (a row per year, twelve months or four quarters, and a year total): returned as numbers;
 - a share-class table (a row per share class or series, with columns such as management fee, performance fee,
   lock-up, gate and minimum size): returned as text cells.
 
@@ -39,9 +39,10 @@ SCHEMA = {
                 "properties": {
                     "year": {"type": "string"},
                     "months": {"type": "array", "items": {"type": "string"}},
+                    "quarters": {"type": "array", "items": {"type": "string"}},
                     "total": {"type": "string"},
                 },
-                "required": ["year", "months", "total"],
+                "required": ["year", "months", "quarters", "total"],
                 "additionalProperties": False,
             },
         },
@@ -66,17 +67,19 @@ Accuracy matters more than anything else here: the result is shown to investors 
 
 Never return the fund's name, the manager's name, a document title, captions, footnotes or any other text from outside the table; the table is published without them.
 
-1. Monthly returns ("kind": "monthly_returns")
+1. Monthly or quarterly returns ("kind": "monthly_returns")
 
-A table with a row per calendar year, twelve month columns (Jan to Dec) and usually a final column with the full-year or year-to-date return. Fill "rows", one entry per year:
+A table with a row per calendar year and either twelve month columns (Jan to Dec) or four quarter columns (Q1 to Q4), usually with a final column for the full-year or year-to-date return. Some tables mix the two: quarterly figures in the early years and monthly figures later. Fill "rows", one entry per year:
 - "year": the four-digit year.
-- "months": exactly twelve entries, January first. Each entry is the figure printed in that cell, as plain digits with a leading minus sign for negative values and without the percent sign, for example "0.13", "-21.80", "6.56". An empty cell is an empty string "".
+- For a year with monthly figures: "months" has exactly twelve entries, January first, and "quarters" is an empty list.
+- For a year with quarterly figures: "quarters" has exactly four entries, Q1 first, and "months" is an empty list. Never spread a quarterly figure over months or add months up into quarters.
+- Each entry is the figure printed in that cell, as plain digits with a leading minus sign for negative values and without the percent sign, for example "0.13", "-21.80", "6.56". An empty cell is an empty string "".
 - "total": the figure in the year / YTD column, written the same way, or "" if the table has no such column.
 - Copy every figure digit for digit, keeping the decimals as printed. If a cell cannot be read with confidence, return "" for it.
 - Negative values may be printed with a minus sign, in parentheses or in red. Return them with a leading minus sign.
-- Keep each figure in its own month. A year that is only partly filled (the fund's first year, or the current year) has "" for the months without a figure.
+- Keep each figure in its own month or quarter. A year that is only partly filled (the fund's first year, or the current year) has "" for the periods without a figure.
 - Drop footnote markers such as * or superscript numbers; return only the number.
-- If the months run in a different order or the table is laid out with months as rows, still return one row per year with January first.
+- If the periods run in a different order or the table is laid out with periods as rows, still return one row per year with January (or Q1) first.
 
 2. Share classes ("kind": "share_classes")
 
@@ -103,18 +106,23 @@ def to_number(text):
 
 
 def clean_monthly(result):
-    """Claude's reply -> [{"y": "2008", "m": [12 numbers or None], "t": number or None}], oldest year first."""
+    """Claude's reply -> [{"y": "2008", "m": [12 numbers or None] or [4 numbers or None], "t": number or None}],
+    oldest year first. A year has 12 monthly figures or, when the table gives quarters, 4 quarterly ones."""
     rows = {}
     for row in result.get("rows") or []:
         year = re.search(r"(19|20)\d{2}", str(row.get("year") or ""))
         if not year:
             continue
         months = [to_number(cell) for cell in (row.get("months") or [])[:12]]
-        months += [None] * (12 - len(months))
+        quarters = [to_number(cell) for cell in (row.get("quarters") or [])[:4]]
+        if any(v is not None for v in quarters) and all(v is None for v in months):
+            cells = quarters + [None] * (4 - len(quarters))
+        else:
+            cells = months + [None] * (12 - len(months))
         total = to_number(row.get("total"))
-        if total is None and all(v is None for v in months):
+        if total is None and all(v is None for v in cells):
             continue
-        rows[year.group(0)] = {"y": year.group(0), "m": months, "t": total}
+        rows[year.group(0)] = {"y": year.group(0), "m": cells, "t": total}
     if not rows:
         raise ValueError("notable")
     return [rows[year] for year in sorted(rows)]
