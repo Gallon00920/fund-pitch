@@ -961,7 +961,7 @@
         "inception": "2024-08",
         "isNew": false,
         "inceptionText": {
-          "en": "Aug 2024 (first close Q2 2024);<br>evergreen; asset-based credit strategy since 2010",
+          "en": "Aug 2024 (first close Q2 2024);evergreen; asset-based credit strategy since 2010",
           "sc": "2024年8月 (首次关账 2024 Q2)；<br>常青结构；资产支持信贷策略 2010 年起",
           "tc": "2024年8月 (首次關帳 2024 Q2)；<br>常青結構；資產支持信貸策略 2010 年起"
         },
@@ -1041,7 +1041,7 @@
           "tc": "每年，1 年鎖定"
         },
         "liqFull": {
-          "en": "Evergreen; commitments drawn monthly in order of close date; quarterly distributions;<br>1-year lock-up, then annual withdrawals with 90 days' notice before 31 December; withdrawals are paid from a slow-pay account as its assets repay or are sold (about 75% within 2 years, 90–95% within 3), with fees still charged meanwhile;<br>Incentive fee 20% a year over a 7.5% hurdle, high-water mark; minimum $5M",
+          "en": "Evergreen; commitments drawn monthly in order of close date; quarterly distributions;<br>1-year lock-up, then annual withdrawals with 90 days&#39; notice before 31 December; withdrawals are paid from a slow-pay account as its assets repay or are sold (about 75% within 2 years, 90–95% within 3), with fees still charged meanwhile;<br>Incentive fee 20% a year over a 7.5% hurdle, high-water mark; minimum $5M",
           "sc": "常青结构；认缴资本按关账顺序每月提取；按季派息；<br>锁定 1 年，之后每年赎回，须于 12 月 31 日前 90 天通知；赎回经 slow-pay 账户随资产回款或处置逐步支付 (约 2 年内 75%、3 年内 90–95%)，期间照常计费；<br>业绩报酬每年 20%，门槛 7.5%，设高水位；最低认购 $5M",
           "tc": "常青結構；認繳資本按關帳順序每月提取；按季派息；<br>鎖定 1 年，之後每年贖回，須於 12 月 31 日前 90 天通知；贖回經 slow-pay 帳戶隨資產回款或處置逐步支付 (約 2 年內 75%、3 年內 90–95%)，期間照常計費；<br>業績報酬每年 20%，門檻 7.5%，設高水位；最低認購 $5M"
         },
@@ -1115,10 +1115,42 @@
           "tc": "來源: TPG ABC Combined Presentation (Institutional) 主要條款 p43–44；ABC 季度回報 (資料室 Exhibit D，截至 2026/3/31)；ABEF Portfolio Update (2026/3/31)，經 AID 投委會材料 (2026 年 7 月) 匯總。回報為估算、未經審計的扣費後數據。$100M 及以上的費率檔未列出。"
         },
         "redact": [
-          "TPG",
           "Angelo Gordon",
           "ABEF",
+          "TPG",
           "ABC"
+        ],
+        "monthly": [
+          {
+            "y": "2024",
+            "m": [
+              null,
+              null,
+              2.99,
+              16.84
+            ],
+            "t": 20.34
+          },
+          {
+            "y": "2025",
+            "m": [
+              4.4,
+              3.04,
+              3.66,
+              2.25
+            ],
+            "t": 14.02
+          },
+          {
+            "y": "2026",
+            "m": [
+              3.1,
+              3.46,
+              2.35,
+              null
+            ],
+            "t": 8.91
+          }
         ]
       }
     ],
