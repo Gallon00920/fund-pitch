@@ -6738,13 +6738,5 @@
     "b-liquid-0",
     "b-illiquid-0"
   ],
-  "mock": [
-    {
-      "id": "b-liquid-0",
-      "amount": 10,
-      "perYear": 4,
-      "years": 2,
-      "start": "2024-01"
-    }
-  ]
+  "mock": []
 }
