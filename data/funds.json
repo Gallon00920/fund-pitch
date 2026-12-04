@@ -7,7 +7,7 @@
     },
     {
       "id": "s-1795591188122",
-      "name": "Resi Credit",
+      "name": "Mortgage credit",
       "group": "closed"
     },
     {
@@ -22,7 +22,7 @@
     },
     {
       "id": "s-1795800000001",
-      "name": "Opportunistic",
+      "name": "Distressed & opportunistic",
       "group": "closed"
     },
     {
@@ -32,12 +32,12 @@
     },
     {
       "id": "s-1795800000003",
-      "name": "Infra",
+      "name": "Infrastructure",
       "group": "closed"
     },
     {
       "id": "s-1795800000004",
-      "name": "Real Estate",
+      "name": "Real estate",
       "group": "closed"
     },
     {
@@ -6742,16 +6742,9 @@
     {
       "id": "b-liquid-0",
       "amount": 10,
-      "perYear": 1,
+      "perYear": 4,
       "years": 1,
-      "start": "2025-02"
-    },
-    {
-      "id": "b-illiquid-0",
-      "amount": 10,
-      "perYear": 1,
-      "years": 1,
-      "start": "2024-02"
+      "start": "2026-12"
     }
   ]
 }
