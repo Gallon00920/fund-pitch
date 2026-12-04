@@ -252,7 +252,12 @@
             "x": 1.2,
             "live": true
           }
-        ]
+        ],
+        "minInit": {
+          "en": "$1M (GP may accept less)",
+          "sc": "$1M (GP 可酌情接受较低金额)",
+          "tc": "$1M (GP 可酌情接受較低金額)"
+        }
       },
       {
         "id": "custom-1795591079442-2",
@@ -862,7 +867,12 @@
             "irr": 15.1,
             "x": 1.8
           }
-        ]
+        ],
+        "minInit": {
+          "en": "$10M (GP may accept less)",
+          "sc": "$10M (GP 可酌情接受较低金额)",
+          "tc": "$10M (GP 可酌情接受較低金額)"
+        }
       },
       {
         "id": "custom-1795591079442-3",
@@ -941,7 +951,12 @@
           "Oaktree",
           "OABF"
         ],
-        "translated": true
+        "translated": true,
+        "minInit": {
+          "en": "$10M",
+          "sc": "$10M",
+          "tc": "$10M"
+        }
       },
       {
         "custom": true,
@@ -1151,7 +1166,12 @@
             ],
             "t": 8.91
           }
-        ]
+        ],
+        "minInit": {
+          "en": "$5M",
+          "sc": "$5M",
+          "tc": "$5M"
+        }
       }
     ],
     "s-1795591188122": [
@@ -2275,7 +2295,12 @@
             "dpi": 0.12,
             "live": true
           }
-        ]
+        ],
+        "minInit": {
+          "en": "$5M (GP may accept less)",
+          "sc": "$5M (GP 可酌情接受较低金额)",
+          "tc": "$5M (GP 可酌情接受較低金額)"
+        }
       },
       {
         "custom": true,
@@ -2418,7 +2443,12 @@
           "Invictus",
           "Verus",
           "Gladiator"
-        ]
+        ],
+        "minInit": {
+          "en": "$5M (GP may accept less)",
+          "sc": "$5M (GP 可酌情接受较低金额)",
+          "tc": "$5M (GP 可酌情接受較低金額)"
+        }
       },
       {
         "custom": true,
@@ -2920,7 +2950,12 @@
           "PG3"
         ],
         "redactAuto": false,
-        "translated": true
+        "translated": true,
+        "minInit": {
+          "en": "$1M (Class I1); $5M (Class I3); $25M (Class I2)",
+          "sc": "$1M (I1 类)；$5M (I3 类)；$25M (I2 类)",
+          "tc": "$1M (I1 類)；$5M (I3 類)；$25M (I2 類)"
+        }
       },
       {
         "custom": true,
@@ -3119,7 +3154,12 @@
           "BlackRock",
           "HREAL",
           "HPS"
-        ]
+        ],
+        "minInit": {
+          "en": "$1M (Class I); $2,500 (Class D / S)",
+          "sc": "$1M (I 类)；$2,500 (D / S 类)",
+          "tc": "$1M (I 類)；$2,500 (D / S 類)"
+        }
       }
     ],
     "s-1795700000000": [
@@ -3248,7 +3288,12 @@
             "dpi": 0.45,
             "live": true
           }
-        ]
+        ],
+        "minInit": {
+          "en": "€10M (subject to GP discretion)",
+          "sc": "€10M (GP 可酌情调整)",
+          "tc": "€10M (GP 可酌情調整)"
+        }
       },
       {
         "id": "custom-1795800000000-2",
@@ -3867,7 +3912,12 @@
             "x": 1.3,
             "live": true
           }
-        ]
+        ],
+        "minInit": {
+          "en": "$10M",
+          "sc": "$10M",
+          "tc": "$10M"
+        }
       }
     ],
     "s-1795800000002": [
@@ -4625,7 +4675,12 @@
         "redact": [
           "Barings",
           "REDIF"
-        ]
+        ],
+        "minInit": {
+          "en": "$5M",
+          "sc": "$5M",
+          "tc": "$5M"
+        }
       },
       {
         "id": "custom-1795800000000-10",
@@ -4737,7 +4792,12 @@
             "irr": 12,
             "live": true
           }
-        ]
+        ],
+        "minInit": {
+          "en": "$25M (GP may accept less)",
+          "sc": "$25M (GP 可酌情接受较低金额)",
+          "tc": "$25M (GP 可酌情接受較低金額)"
+        }
       },
       {
         "id": "custom-1795800000000-11",
@@ -4945,7 +5005,12 @@
             "x": 1.19,
             "live": true
           }
-        ]
+        ],
+        "minInit": {
+          "en": "$5M",
+          "sc": "$5M",
+          "tc": "$5M"
+        }
       }
     ],
     "s-1796000000000": [
@@ -5129,7 +5194,12 @@
         },
         "redact": [
           "Partners Group"
-        ]
+        ],
+        "minInit": {
+          "en": "$1M (Class I); $10K (Class PC / PR)",
+          "sc": "$1M (I 类)；$10K (PC / PR 类)",
+          "tc": "$1M (I 類)；$10K (PC / PR 類)"
+        }
       }
     ]
   },
@@ -5750,7 +5820,12 @@
             ],
             "t": 4.18
           }
-        ]
+        ],
+        "minInit": {
+          "en": "$5M (Class CS / B, Series L); $50M (Series A / F)",
+          "sc": "$5M (CS / B 类、L 系列)；$50M (A / F 系列)",
+          "tc": "$5M (CS / B 類、L 系列)；$50M (A / F 系列)"
+        }
       },
       "strat": "illiquid"
     },
@@ -6327,7 +6402,12 @@
         "isNew": false,
         "target": null,
         "perfNotes": [],
-        "redact": []
+        "redact": [],
+        "minInit": {
+          "en": "$5M (Class N)",
+          "sc": "$5M (N 类)",
+          "tc": "$5M (N 類)"
+        }
       },
       "strat": "monthly"
     },
@@ -6708,7 +6788,12 @@
         "target": null,
         "hist": [],
         "perfNotes": [],
-        "redact": []
+        "redact": [],
+        "minInit": {
+          "en": "1,000,000 in the class currency (I classes)",
+          "sc": "1,000,000 (按份额类别货币计，I 类)",
+          "tc": "1,000,000 (按份額類別貨幣計，I 類)"
+        }
       },
       "strat": "liquid"
     }

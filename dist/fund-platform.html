@@ -695,6 +695,89 @@ section.mock[hidden]{display:none}
 @media (max-width:680px){section.mock{padding:70px 0 80px}.mk-kpis>div{padding:16px}}
 .mk-tbl th.mk-set,.mk-tbl td.mk-set{border-left:1px solid var(--line);padding-left:14px}
 .mk-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---- mock portfolio: custom call split (an editor row under the holding) ---- */
+.mk-splitbtn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:12.5px;padding:6px 10px;border:1px solid #cfd3df;background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.mk-splitbtn i{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.mk-splitbtn.on i{transform:rotate(-135deg) translateY(-2px)}
+.mk-splitbtn:hover,.mk-splitbtn.on{border-color:var(--navy);color:var(--navy)}
+.mk-splitbtn.custom{background:var(--navy);border-color:var(--navy);color:#fff}
+.mk-tbl tr.mk-split td{padding:0;background:#fafbfd;text-align:left;white-space:normal}
+.mk-split-in{position:sticky;left:0;box-sizing:border-box;width:var(--mkw,100%);max-width:100%;padding:18px 20px 20px;border-left:3px solid var(--gold)}
+.mk-split-head{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:14px}
+.mk-split-head b{color:var(--navy);font-weight:600;font-size:13px}
+.mk-split-head span{font-size:12px;color:var(--muted);line-height:1.5}
+.mk-split-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px 14px}
+.mk-split-grid label{display:block;min-width:0}
+.mk-split-grid label>span:first-child{display:block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;white-space:nowrap}
+.mk-pct{display:flex;align-items:center;gap:6px}
+.mk-tbl .mk-pct input{width:100%;min-width:0}
+.mk-pct i{font-style:normal;color:var(--muted);font-size:12.5px}
+.mk-split-grid small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.mk-split-foot{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.mk-total{font-size:13px;font-weight:600;color:var(--pos);margin-right:auto}
+.mk-total.bad{color:var(--neg)}
+.mk-split-foot .btn[disabled]{opacity:.4;cursor:default}
+
+/* ---- minimum initial: a full-width line under the four facts ---- */
+.facts div.wide{grid-column:1/-1;padding-right:0}
+
+/* ---- categories on one row; under it their strategies as plain text links, the one on screen underlined in gold ---- */
+.tabbar{margin-bottom:0}
+.strats{display:flex;flex-wrap:wrap;align-items:center;gap:0 34px;margin-bottom:30px;padding:6px 0 0}
+.strats[hidden]{display:none}
+.strats.moved>*{animation:subin .35s ease both}
+.chip{position:relative;display:inline-flex;align-items:center;gap:7px;padding:16px 0 12px;background:none;border:none;font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);white-space:nowrap;cursor:pointer;transition:color .2s ease}
+.chip::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.22,.8,.2,1)}
+.chip:hover{color:var(--navy)}
+.chip:hover::after{transform:scaleX(.35)}
+.chip.active{color:var(--navy);font-weight:600}
+.chip.active::after{transform:none}
+.chip .count{font-size:10.5px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums;color:#a3a9bd;transform:translateY(-4px)}
+.chip.active .count{color:#a8823d}
+.chip .pick{width:11px;height:11px;margin-right:-2px}
+.chip .tab-edit,.chip .tab-del{margin-left:0}
+.strats .tab-add{padding:16px 0 12px;background:none;border:none;font-family:var(--sans);text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.strats .strat-new{padding:6px 0}
+.strats .tab-empty{padding:16px 0 12px}
+html:not([lang="en"]) .chip{letter-spacing:2px}
+@media (max-width:680px){.strats{flex-wrap:nowrap;gap:0 24px;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.strats::-webkit-scrollbar{display:none}}
+@media (prefers-reduced-motion:reduce){.strats.moved>*{animation:none}.chip::after{transition:none}}
+
+/* ---- recommended: the small gold star and label, plus a gold frame round the card ---- */
+.card.is-pick{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.card.is-pick:hover{box-shadow:0 0 0 1px var(--gold),0 24px 50px -24px rgba(26,36,69,.35)}
+.d-head .pick-wrap{top:18px;left:48px}
+@media (max-width:680px){.d-head .pick-wrap{left:24px}}
+
+/* ---- a compact About section: a short band, the intro text to the right of the headline ---- */
+.hero{min-height:0;padding:98px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:64px;align-items:end}
+.hero .eyebrow,.hero-stats{grid-column:1/-1}
+.hero h1{font-size:clamp(28px,3.4vw,44px);max-width:640px}
+.hero p{margin:0 0 4px;max-width:480px;justify-self:end;font-size:14.5px;line-height:1.65;padding-left:22px;border-left:1px solid rgba(218,181,110,.5)}
+.hero-stats{margin-top:24px;max-width:none}
+.hero-stats div{padding-top:14px}
+.hero-stats b{display:inline-block;font-size:clamp(20px,2.4vw,28px);margin-right:12px;vertical-align:baseline}
+.hero-stats span{font-size:10.5px}
+.hero svg.lines{top:30px;width:40%;opacity:.3}
+.hero .scroll-cue{display:none}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero p{justify-self:start;margin-top:16px;padding-left:0;border-left:0}.hero-stats b{display:block;margin-right:0}}
+
+/* ---- mock portfolio: a figure that changed after an edit glows gold for a moment and settles; the chart and a newly
+   opened call-split editor ease in ---- */
+@keyframes mkglow{0%{background-color:rgba(218,181,110,.42)}100%{background-color:rgba(218,181,110,0)}}
+@keyframes mkrise{0%{opacity:.15;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@keyframes mkdraw{0%{opacity:.2}100%{opacity:1}}
+@keyframes mkdrop{0%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}
+.mk-tbl td.mk-upd{animation:mkglow 1.1s ease-out}
+.mk-tbl small.mk-upd,.mk-split .mk-upd{animation:mkrise .45s cubic-bezier(.22,.8,.2,1)}
+.mk-kpis .mk-upd{animation:mkrise .5s cubic-bezier(.22,.8,.2,1)}
+.mk-chart.mk-upd path{animation:mkdraw .6s ease}
+.mk-split.mk-in .mk-split-in{animation:mkdrop .32s cubic-bezier(.22,.8,.2,1)}
+.mk-tbl input,.mk-tbl select,.mk-splitbtn{transition:border-color .2s ease,background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.mk-tbl input:focus,.mk-tbl select:focus{box-shadow:0 0 0 3px rgba(26,36,69,.08)}
+@media (prefers-reduced-motion:reduce){.mk-tbl .mk-upd,.mk-kpis .mk-upd,.mk-split .mk-upd,.mk-chart.mk-upd path,.mk-split.mk-in .mk-split-in{animation:none}}
 </style>
 </head>
 <body>
@@ -754,6 +837,7 @@ section.mock[hidden]{display:none}
         <button type="button" id="nextBtn" aria-label="Next fund"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg></button>
       </div>
     </div>
+    <div class="strats reveal" id="strats" role="tablist"></div>   <!-- the strategies of the category in view, as chips -->
     <div class="track-outer" id="scroller" tabindex="0" aria-label="Funds"><div class="track" id="track"></div></div>
     <div class="progress"><i id="prog"></i></div>
     <p class="tab-desc reveal" id="tabDesc"></p>
@@ -842,6 +926,7 @@ section.mock[hidden]{display:none}
       <label><span data-i="afTag"></span><input id="efTag" maxlength="80"></label>
       <label><span data-i="afVehicle"></span><input id="efVehicle" maxlength="40"></label>
       <label><span data-i="afLiq"></span><input id="efLiq" maxlength="60"></label>
+      <label><span data-i="efMinInit"></span><input id="efMinInit" maxlength="140"></label>
       <label><span data-i="efInception"></span><input id="efInception" type="month"></label>
       <label><span data-i="efInceptionText"></span><textarea id="efInceptionText" rows="2" maxlength="200"></textarea></label>
       <label><span data-i="efAum"></span><input id="efAum" type="number" step="0.001" min="0"></label>
@@ -1492,6 +1577,44 @@ Object.assign(UI.tc,{adminNoteHead:"管理員備註",adminNoteTag:"僅管理員�
 Object.assign(UI.en,{vintHeadSib:"Other Funds in the Strategy",vintCapSib:"Net IRR of the manager's other funds running the same strategy, by the year each started. They are separate funds, shown for context alongside this fund's own returns. Pale bars are funds still investing, so their figures are not final."});
 Object.assign(UI.sc,{vintHeadSib:"同策略其他基金",vintCapSib:"管理人运行同一策略的其他基金的净 IRR，按各基金成立年份排列。它们是独立的基金，与本基金自身业绩一并列示供参考。浅色柱为仍在投资期的基金，数据尚非最终结果。"});
 Object.assign(UI.tc,{vintHeadSib:"同策略其他基金",vintCapSib:"管理人運行同一策略的其他基金的淨 IRR，按各基金成立年份排列。它們是獨立的基金，與本基金自身績效一併列示供參考。淺色柱為仍在投資期的基金，數據尚非最終結果。"});
+
+/* mock portfolio: custom call split */
+Object.assign(UI.en,{mkSplit:"Call split",mkSplitEven:"Equal",mkSplitCustom:"Custom",mkSplitTitle:"Share of each call",
+  mkSplitHelp:"Type the percentage of the total for each call. They must add up to 100%. Changing calls per year or the period starts again from equal calls.",
+  mkSplitTotal:v=>`Total ${v}%`,mkSplitBad:"must be 100% (the plan still uses the last saved split)",mkSplitScale:"Scale to 100%",mkSplitEqual:"Reset to equal",
+  mkPlanC:(n,step,a,b)=>`${n} call${n===1?"":"s"}, custom split${n>1?`, every ${step} month${step===1?"":"s"}`:""}: ${a}${n>1?" – "+b:""}`});
+Object.assign(UI.sc,{mkSplit:"缴款比例",mkSplitEven:"等额",mkSplitCustom:"自定义",mkSplitTitle:"每次缴款占比",
+  mkSplitHelp:"填写每次缴款占缴款总额的百分比，合计须为 100%。更改每年缴款次数或期限后将恢复为等额缴款。",
+  mkSplitTotal:v=>`合计 ${v}%`,mkSplitBad:"须为 100% (目前仍按上次保存的比例计算)",mkSplitScale:"按比例调整至 100%",mkSplitEqual:"恢复等额",
+  mkPlanC:(n,step,a,b)=>`共 ${n} 次，自定义比例${n>1?`，每 ${step} 个月一次`:""}：${a}${n>1?" – "+b:""}`});
+Object.assign(UI.tc,{mkSplit:"繳款比例",mkSplitEven:"等額",mkSplitCustom:"自訂",mkSplitTitle:"每次繳款佔比",
+  mkSplitHelp:"填寫每次繳款佔繳款總額的百分比，合計須為 100%。更改每年繳款次數或期限後將恢復為等額繳款。",
+  mkSplitTotal:v=>`合計 ${v}%`,mkSplitBad:"須為 100% (目前仍按上次儲存的比例計算)",mkSplitScale:"按比例調整至 100%",mkSplitEqual:"恢復等額",
+  mkPlanC:(n,step,a,b)=>`共 ${n} 次，自訂比例${n>1?`，每 ${step} 個月一次`:""}：${a}${n>1?" – "+b:""}`});
+
+/* minimum initial investment (View Fund, Edit Fund) */
+Object.assign(UI.en,{minInit:"Minimum Initial",efMinInit:"Minimum initial investment"});
+Object.assign(UI.sc,{minInit:"最低首次认购额",efMinInit:"最低首次认购额"});
+Object.assign(UI.tc,{minInit:"最低首次認購額",efMinInit:"最低首次認購額"});
+
+/* Chinese names for strategies whose stored name is English (matched without regard to case). A strategy not listed
+   here shows the name the admin typed. */
+const STRAT_ZH={
+  "abl":{sc:"资产支持融资 (ABL)",tc:"資產支持融資 (ABL)"},"abf":{sc:"资产支持融资 (ABF)",tc:"資產支持融資 (ABF)"},
+  "mortgage credit":{sc:"住宅信贷",tc:"住宅信貸"},"royalty":{sc:"特许权收益",tc:"特許權收益"},
+  "corp credit":{sc:"企业信贷",tc:"企業信貸"},"corporate credit":{sc:"企业信贷",tc:"企業信貸"},
+  "distressed & opportunistic":{sc:"困境与机会型",tc:"困境與機會型"},"distress & opportunistic":{sc:"困境与机会型",tc:"困境與機會型"},
+  "gp secondaries":{sc:"GP 二级市场",tc:"GP 二級市場"},"gp secondary market":{sc:"GP 二级市场",tc:"GP 二級市場"},"secondaries":{sc:"二级市场",tc:"二級市場"},
+  "gp stakes":{sc:"GP 股权",tc:"GP 股權"},
+  "infrastructure":{sc:"基础设施",tc:"基礎設施"},"infra":{sc:"基础设施",tc:"基礎設施"},
+  "real estate":{sc:"房地产",tc:"房地產"},"triple net lease":{sc:"三净租赁",tc:"三淨租賃"},
+  "multi-asset":{sc:"多元资产",tc:"多元資產"},"multi asset":{sc:"多元资产",tc:"多元資產"},
+  "multi credit":{sc:"多元信贷",tc:"多元信貸"},"multi-strategy":{sc:"多策略",tc:"多策略"},
+  "liquid credit":{sc:"流动性信贷",tc:"流動性信貸"},"structured credit":{sc:"结构化信贷",tc:"結構化信貸"},"structure credit":{sc:"结构化信贷",tc:"結構化信貸"},
+  "private credit":{sc:"私募信贷",tc:"私募信貸"},"direct lending":{sc:"直接贷款",tc:"直接貸款"},
+  "private equity":{sc:"私募股权",tc:"私募股權"},"pe":{sc:"私募股权",tc:"私募股權"},
+  "hedge fund":{sc:"对冲基金",tc:"對沖基金"},"insurance":{sc:"保险",tc:"保險"},"public equity":{sc:"公开市场股票",tc:"公開市場股票"}
+};
 </script>
 <script>
 /* ===== js/funds-data.js ===== */
@@ -1823,6 +1946,16 @@ const EXTRA={
     classesKeepText:true}
 };
 Object.values(FUNDS).flat().forEach(f=>{ if(EXTRA[f.name]) Object.assign(f,EXTRA[f.name]) });
+/* Minimum initial investment, from each manager's deck or share-class table (shown in View Fund). */
+const MIN_INIT={
+  "Man Dynamic Income":{"en": "1,000,000 in the class currency (I classes)", "sc": "1,000,000 (按份额类别货币计，I 类)", "tc": "1,000,000 (按份額類別貨幣計，I 類)"},
+  "Man High Yield Opportunities":{"en": "1,000,000 in the class currency (I classes)", "sc": "1,000,000 (按份额类别货币计，I 类)", "tc": "1,000,000 (按份額類別貨幣計，I 類)"},
+  "Man Global Investment Grade Opportunities":{"en": "1,000,000 in the class currency (JPY classes 100,000,000)", "sc": "1,000,000 (按份额类别货币计；日元类别 100,000,000)", "tc": "1,000,000 (按份額類別貨幣計；日圓類別 100,000,000)"},
+  "PIMCO Absolute Return Strategy IV":{"en": "$5M (Class N)", "sc": "$5M (N 类)", "tc": "$5M (N 類)"},
+  "TPG AG MVP":{"en": "$5M (Class CS / B, Series L); $50M (Series A / F)", "sc": "$5M (CS / B 类、L 系列)；$50M (A / F 系列)", "tc": "$5M (CS / B 類、L 系列)；$50M (A / F 系列)"},
+  "Sculptor Multi-Strategy Fund":{"en": "$10M (additional $1M)", "sc": "$10M (追加 $1M)", "tc": "$10M (追加 $1M)"}
+};
+Object.values(FUNDS).flat().forEach(f=>{ if(MIN_INIT[f.name]) f.minInit=MIN_INIT[f.name] });
 })();
 </script>
 <script>
@@ -1841,7 +1974,7 @@ Object.values(FUNDS).flat().forEach(f=>{ if(EXTRA[f.name]) Object.assign(f,EXTRA
      names       { built-in strategy id: name }      built-in strategies admins renamed
      stats       [ "130+", "40+", "9" ]      the three cover-page numbers, once an admin has edited them
      featured    [ fundId, ... ]             top picks: funds admins marked with a star
-     mock        [ { id, amount, perYear, years, start } ]   the admins' mock portfolio (js/mock.js): per fund, the total
+     mock        [ { id, amount, perYear, years, start, pct? } ]   the admins' mock portfolio (js/mock.js): per fund, the total
                                              amount to call in $M, calls per year, over how many years, first call month
    This file only holds that state in memory and rebuilds the live FUNDS list from it.
    Loading and saving the file is done by js/repo.js, which is told about every change through onChange(). */
@@ -1863,13 +1996,19 @@ const FundStore = (() => {
   const cleanMock = h => {
     if (!h || typeof h.id !== "string" || !h.id) return null;
     const amount = Number(h.amount), perYear = Number(h.perYear), years = Number(h.years);
-    return {
+    const out = {
       id: h.id,
       amount: amount > 0 && amount < 1e6 ? Math.round(amount * 1000) / 1000 : 10,
       perYear: MOCK_PER_YEAR.includes(perYear) ? perYear : 4,
       years: Number.isInteger(years) && years >= 1 && years <= 10 ? years : 1,
       start: /^(19|20)\d{2}-(0[1-9]|1[0-2])$/.test(h.start) ? h.start : null
     };
+    // a custom split: one percentage per call, adding up to 100. Dropped (equal calls again) when the number of
+    // calls no longer matches, which is what happens when calls per year or the years change.
+    const pct = Array.isArray(h.pct) ? h.pct.map(Number) : null;
+    if (pct && pct.length === out.perYear * out.years && pct.every(v => v >= 0 && v <= 100)
+      && Math.abs(pct.reduce((a, v) => a + v, 0) - 100) <= 0.05) out.pct = pct.map(v => Math.round(v * 100) / 100);
+    return out;
   };
   const empty = () => ({ strategies: [], funds: {}, hidden: [], overrides: {}, order: {}, removed: [], names: {}, featured: [], mock: [] });
   const normalise = s => ({
@@ -2235,7 +2374,7 @@ function cardHTML(f,i){
   const bars=P.map(p=>`<div class="bar ${p[2]==="ytd"?"ytd":""}" data-v="${perLabel(p)}: ${fmt(p[1])}"><i class="${p[1]>=0?"p":"n"}" style="height:0" data-h="${Math.abs(p[1])/max*50}%"></i><em>${p[2]==="ytd"?"YTD":"'"+p[0].slice(2)}</em></div>`).join("");
   const a=has?ann(P):null, last=P.at(-1);
   const age=justAdded.has(f.id)?Date.now()-justAdded.get(f.id):-1;   // a card added moments ago keeps its fading outline across redraws
-  return `<article class="card${age>=0?" just-added":""}"${age>=0?` style="animation-delay:-${age}ms"`:""}>
+  return `<article class="card${FundStore.isFeatured(f.id)?" is-pick":""}${age>=0?" just-added":""}"${age>=0?` style="animation-delay:-${age}ms"`:""}>
     <div class="card-top${Auth.isAdmin()?" has-tools":""}">${FundStore.isFeatured(f.id)?`<span class="pick-wrap">${PICK_STAR}<em>${t("pickLabel")}</em></span>`:""}${Auth.isAdmin()?`<div class="card-tools">
         <button class="tool star${FundStore.isFeatured(f.id)?" on":""}" data-star="${f.id}" title="${t(FundStore.isFeatured(f.id)?"pickRemove":"pickAdd")}" aria-label="${t(FundStore.isFeatured(f.id)?"pickRemove":"pickAdd")}" aria-pressed="${FundStore.isFeatured(f.id)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"/></svg></button>
         ${tab!==FOCUS&&tabFunds().length>1?`<button class="tool grip" data-grip title="${t("reorder")}" aria-label="${t("reorder")}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="1.9"/><circle cx="16" cy="5" r="1.9"/><circle cx="8" cy="12" r="1.9"/><circle cx="16" cy="12" r="1.9"/><circle cx="8" cy="19" r="1.9"/><circle cx="16" cy="19" r="1.9"/></svg></button>`:""}
@@ -2369,18 +2508,23 @@ document.addEventListener("click",e=>{if(!langBox.contains(e.target))setMenu(fal
 addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 
 /* ---------- strategy tabs ----------
-   The tab row shows two fixed categories, Liquid and Closed-End / Semi-Liquid. Each strategy belongs to one of them:
-   Daily, Monthly and Quarterly are built in (Liquid); the ones admins add say which category they are in. Moving the
-   mouse over a category lists its strategies under the tab; clicking one shows that strategy's fund cards. `tab`
-   holds the id of the strategy on screen. Admins get rename, delete and "+ Add Strategy" inside each list. */
-const tabsEl=document.getElementById("tabs");
+   Two rows. The first holds the fixed categories, Liquid and Closed-End / Semi-Liquid (and the visitor's Focus List
+   when it has funds). The second lists every strategy of the category in view as a chip, so all of them can be seen
+   and picked with one click. Daily, Monthly and Quarterly are built in (Liquid); the ones admins add say which
+   category they are in. `tab` holds the id of the strategy on screen. Admins get rename and delete on each chip and
+   "+ Add Strategy" at the end of the row. A small gold star marks a strategy that holds a recommended fund. */
+const tabsEl=document.getElementById("tabs"), stratsEl=document.getElementById("strats");
 const GROUPS=[{id:"liquid",key:"grpLiquid"},{id:"closed",key:"grpClosed"}];
 const BUILT_IN_NAME={liquid:"subDaily",monthly:"subMonthly",illiquid:"subQuarterly"};
-const stratName=s=>s.builtIn&&!s.name?t(BUILT_IN_NAME[s.id]):s.name;   // a renamed built-in strategy shows the admin's name in every language
+const stratRaw=s=>s.builtIn&&!s.name?t(BUILT_IN_NAME[s.id]):s.name;    // the name as stored (what the rename box edits)
+/* The name on screen: in Chinese, a strategy whose English name is in STRAT_ZH (js/i18n.js) shows its translation;
+   any other name an admin typed shows as typed in every language. */
+const stratName=s=>{const raw=stratRaw(s), z=lang!=="en"&&STRAT_ZH[String(raw).trim().toLowerCase().replace(/&amp;/g,"&").replace(/\s+/g," ")];return z?z[lang]||raw:raw};
 const stratLabel=s=>`${t(GROUPS.find(g=>g.id===s.group).key)} › ${stratName(s)}`;   // for the strategy pickers in Add Fund and Edit
 let addingStrat="", renamingStrat="";                          // category a new strategy is being typed into; id of the strategy being renamed
 let shownGroup="liquid", shownTab="liquid";                    // what the tab row showed last time it was drawn
-let openGroup="", shutGroup="";                                // category whose list was opened by a click; category whose list stays closed until the mouse leaves
+let viewGroup="liquid";                                        // the category whose strategies are listed in the second row
+const lastIn={};                                               // category -> the strategy last viewed in it (a click on the category returns there)
 function renderTabs(){
   const list=FundStore.strategies(), admin=Auth.isAdmin();
   const focus=MyFocus.list();                                        // this visitor's own list
@@ -2389,24 +2533,28 @@ function renderTabs(){
   if(!admin||!list.some(s=>s.id===renamingStrat)) renamingStrat="";
   const cur=list.find(s=>s.id===tab);
   const curGroup=tab===FOCUS?FOCUS:cur?cur.group:"";
-  const newGroup=!!curGroup&&curGroup!==shownGroup, newTab=tab!==shownTab;   // animate the underline / the strategy name only when they change
+  if(cur) lastIn[cur.group]=cur.id;
+  const newGroup=!!curGroup&&curGroup!==shownGroup, newTab=tab!==shownTab;   // animate the underline / the chips only when they change
+  if(newGroup||newTab||(viewGroup===FOCUS&&tab!==FOCUS)) viewGroup=curGroup;   // the second row follows the cards
   shownGroup=curGroup; shownTab=tab;
   const pencil=`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>`;
-  tabsEl.innerHTML=(focus.length?`<div class="tab-group"><button class="tab ${tab===FOCUS?"active":""}${tab===FOCUS&&newGroup?" moved":""}" data-focustab role="tab"><span>${t("focusTab")}</span><span class="count">${focus.length}</span></button></div>`:"")
+  tabsEl.innerHTML=(focus.length?`<button class="tab ${viewGroup===FOCUS?"active":""}${viewGroup===FOCUS&&newGroup?" moved":""}" data-focustab role="tab"><span>${t("focusTab")}</span><span class="count">${focus.length}</span></button>`:"")
    +GROUPS.map(g=>{
-    const subs=list.filter(s=>s.group===g.id), on=!!cur&&cur.group===g.id;
-    const total=subs.reduce((n,s)=>n+(FUNDS[s.id]||[]).length,0);
-    const busy=addingStrat===g.id||subs.some(s=>s.id===renamingStrat);          // a form is open inside this list
-    const items=subs.map(s=>s.id===renamingStrat
-      ?`<form class="strat-new" id="stratRenameForm"><input id="stratRename" maxlength="40" value="${stratName(s)}" placeholder="${t("stratPh")}"><button class="btn sm solid" type="submit">${t("stratSave")}</button><button class="strat-x" type="button" id="stratRenameCancel" aria-label="${t("cancel")}">×</button></form>`
-      :`<button class="sub ${s.id===tab?"active":""}" data-tab="${s.id}" role="menuitem"><span>${stratName(s)}</span><span class="count">${(FUNDS[s.id]||[]).length}</span>${admin?`<span class="tab-edit" data-rename="${s.id}" title="${t("stratRename")}">${pencil}</span><span class="tab-del" data-del="${s.id}" title="${t("stratDelete")}">×</span>`:""}</button>`).join("")
-      +(!admin?"":addingStrat===g.id
-        ?`<form class="strat-new" id="stratForm"><input id="stratName" maxlength="40" placeholder="${t("stratPh")}"><button class="btn sm solid" type="submit">${t("stratAdd")}</button><button class="strat-x" type="button" id="stratCancel" aria-label="${t("cancel")}">×</button></form>`
-        :`<button class="tab-add" data-addstrat="${g.id}">${t("addStrategy")}</button>`);
-    return `<div class="tab-group${busy||openGroup===g.id?" open":""}${shutGroup===g.id&&!busy?" shut":""}" data-group="${g.id}">
-      <button class="tab ${on?"active":""}${on&&newGroup?" moved":""}${on&&newTab?" renamed":""}" data-grouptab="${g.id}" role="tab" aria-haspopup="true"><span>${t(g.key)}</span><span class="count">${total}</span>${on?`<span class="tab-sub">${stratName(cur)}</span>`:""}</button>
-      <div class="tab-menu" role="menu">${items||`<p class="tab-empty">${t("grpEmpty")}</p>`}</div></div>`;
+    const total=list.filter(s=>s.group===g.id).reduce((n,s)=>n+(FUNDS[s.id]||[]).length,0), on=viewGroup===g.id;
+    return `<button class="tab ${on?"active":""}${on&&newGroup?" moved":""}" data-grouptab="${g.id}" role="tab" aria-selected="${on}"><span>${t(g.key)}</span><span class="count">${total}</span></button>`;
   }).join("");
+  const g=GROUPS.find(x=>x.id===viewGroup);
+  stratsEl.hidden=!g;
+  if(!g){stratsEl.innerHTML="";return}
+  const subs=list.filter(s=>s.group===g.id);
+  stratsEl.classList.toggle("moved",newGroup);
+  stratsEl.innerHTML=(subs.map(s=>s.id===renamingStrat
+      ?`<form class="strat-new" id="stratRenameForm"><input id="stratRename" maxlength="40" value="${stratRaw(s)}" placeholder="${t("stratPh")}"><button class="btn sm solid" type="submit">${t("stratSave")}</button><button class="strat-x" type="button" id="stratRenameCancel" aria-label="${t("cancel")}">×</button></form>`
+      :`<button class="chip ${s.id===tab?"active":""}" data-tab="${s.id}" role="tab" aria-selected="${s.id===tab}"><span>${stratName(s)}</span>${(FUNDS[s.id]||[]).some(f=>FundStore.isFeatured(f.id))?PICK_STAR.replace("<svg",`<svg role="img" aria-label="${t("pickLabel")}"`).replace(' aria-hidden="true"',"").replace("</svg>",`<title>${t("pickLabel")}</title></svg>`):""}<span class="count">${(FUNDS[s.id]||[]).length}</span>${admin?`<span class="tab-edit" data-rename="${s.id}" title="${t("stratRename")}">${pencil}</span><span class="tab-del" data-del="${s.id}" title="${t("stratDelete")}">×</span>`:""}</button>`).join("")
+      ||(admin?"":`<p class="tab-empty">${t("grpEmpty")}</p>`))
+    +(!admin?"":addingStrat===g.id
+      ?`<form class="strat-new" id="stratForm"><input id="stratName" maxlength="40" placeholder="${t("stratPh")}"><button class="btn sm solid" type="submit">${t("stratAdd")}</button><button class="strat-x" type="button" id="stratCancel" aria-label="${t("cancel")}">×</button></form>`
+      :`<button class="tab-add" data-addstrat="${g.id}">${t("addStrategy")}</button>`);
 }
 /* Switching strategy: the cards on screen fade out and sink a little, the new ones are drawn, then they fade in and
    rise one after another. Skipped when the strategy does not change or the visitor asked for reduced motion. */
@@ -2432,7 +2580,7 @@ function createStrategy(raw,group){
   if(!Auth.isAdmin()||needToken()) return null;
   const name=esc(raw);
   if(!name) return null;
-  if(FundStore.strategies().some(s=>stratName(s).toLowerCase()===name.toLowerCase())){alert(t("stratExists"));return null}
+  if(FundStore.strategies().some(s=>stratRaw(s).toLowerCase()===name.toLowerCase())){alert(t("stratExists"));return null}
   return FundStore.addStrategy(name,group);
 }
 /** Saves a new name for a strategy tab. An empty name puts a built-in tab back to its original (translated) name. */
@@ -2440,12 +2588,11 @@ function renameStrategy(id,raw){
   if(!Auth.isAdmin()||needToken()) return false;
   const name=esc(raw), s=FundStore.strategies().find(x=>x.id===id);
   if(!s||(!name&&!s.builtIn)) return false;
-  if(name===stratName(s)) return true;                          // unchanged
-  if(name&&FundStore.strategies().some(x=>x.id!==id&&stratName(x).toLowerCase()===name.toLowerCase())){alert(t("stratExists"));return false}
+  if(name===stratRaw(s)) return true;                          // unchanged
+  if(name&&FundStore.strategies().some(x=>x.id!==id&&stratRaw(x).toLowerCase()===name.toLowerCase())){alert(t("stratExists"));return false}
   return FundStore.renameStrategy(id,name);
 }
-tabsEl.addEventListener("click",e=>{
-  e.inTabs=true;                                               // for the outside-click handler: the clicked element may be redrawn before it runs
+function tabsClick(e){
   const ren=e.target.closest("[data-rename]");
   if(ren){
     if(Auth.isAdmin()&&!needToken()){addingStrat="";renamingStrat=ren.dataset.rename;renderTabs();const box=document.getElementById("stratRename");box.focus();box.select()}
@@ -2455,7 +2602,7 @@ tabsEl.addEventListener("click",e=>{
   const del=e.target.closest("[data-del]");
   if(del){
     const id=del.dataset.del, s=FundStore.strategies().find(x=>x.id===id);
-    if(s&&Auth.isAdmin()&&!needToken()&&confirm(t("stratDelConfirm")(del.parentElement.firstChild.textContent,(FUNDS[id]||[]).length))){
+    if(s&&Auth.isAdmin()&&!needToken()&&confirm(t("stratDelConfirm")(stratName(s),(FUNDS[id]||[]).length))){
       FundStore.removeStrategy(id); closeD(); selectTab(tab);
     }
     return;
@@ -2464,19 +2611,17 @@ tabsEl.addEventListener("click",e=>{
   if(add){addingStrat=add.dataset.addstrat;renamingStrat="";renderTabs();document.getElementById("stratName").focus();return}
   if(e.target.closest("#stratCancel")){addingStrat="";renderTabs();return}
   const b=e.target.closest("[data-tab]");
-  if(b){shutGroup=b.closest(".tab-group").dataset.group;openGroup="";selectTab(b.dataset.tab);return}   // the list closes once a strategy is picked
-  if(e.target.closest("[data-focustab]")){openGroup="";selectTab(FOCUS);return}
+  if(b){selectTab(b.dataset.tab);return}
+  if(e.target.closest("[data-focustab]")){selectTab(FOCUS);return}
   const g=e.target.closest("[data-grouptab]");
-  if(g){openGroup=openGroup===g.dataset.grouptab?"":g.dataset.grouptab;shutGroup="";renderTabs()}       // a click (or a tap on a touch screen) keeps the list open
-});
-/* the list disappears when the mouse leaves the category (mouseleave does not bubble, so it is caught on the way down) */
-tabsEl.addEventListener("mouseleave",e=>{
-  if(!e.target.classList||!e.target.classList.contains("tab-group")) return;
-  shutGroup="";e.target.classList.remove("shut");
-  if(openGroup===e.target.dataset.group){openGroup="";if(!addingStrat&&!renamingStrat)e.target.classList.remove("open")}
-},true);
-document.addEventListener("click",e=>{if(openGroup&&!e.inTabs){openGroup="";renderTabs()}});
-tabsEl.addEventListener("submit",e=>{
+  if(g){                                                       // a category: back to the strategy last viewed in it, or its first
+    const id=g.dataset.grouptab, subs=FundStore.strategies().filter(s=>s.group===id);
+    const to=subs.find(s=>s.id===lastIn[id])||subs[0];
+    addingStrat="";renamingStrat="";
+    if(to) selectTab(to.id); else{viewGroup=id;renderTabs()}   // an empty category still shows its row (admins add a strategy there)
+  }
+}
+function tabsSubmit(e){
   e.preventDefault();
   if(e.target.id==="stratRenameForm"){
     if(renameStrategy(renamingStrat,document.getElementById("stratRename").value)){renamingStrat="";applyLang()}
@@ -2484,8 +2629,12 @@ tabsEl.addEventListener("submit",e=>{
   }
   const s=createStrategy(document.getElementById("stratName").value,addingStrat);
   if(s){addingStrat="";selectTab(s.id)}
+}
+[tabsEl,stratsEl].forEach(el=>{
+  el.addEventListener("click",tabsClick);
+  el.addEventListener("submit",tabsSubmit);
+  el.addEventListener("keydown",e=>{if(e.key==="Escape"&&(addingStrat||renamingStrat)){addingStrat="";renamingStrat="";renderTabs()}});
 });
-tabsEl.addEventListener("keydown",e=>{if(e.key==="Escape"&&(addingStrat||renamingStrat||openGroup)){addingStrat="";renamingStrat="";openGroup="";renderTabs()}});
 
 /* mouse drag with momentum (touch uses native scrolling) */
 let drag=null, glide=0, justDragged=false;
@@ -2663,13 +2812,14 @@ function openD(f){
       cls.rows.map(r=>`<tr>${r.map(c=>`<td>${R(f,c)||"—"}</td>`).join("")}</tr>`).join("")}</table></div>${f.classesKeepText?liqText:""}`
     :liqText;
   const notesBlock=notes.length?`<h4>${t("trackRecord")}</h4><p>${notes.map(x=>R(f,x)).join("<br>")}</p>`:"";
-  drawer.innerHTML=`<div class="d-head"><button class="close" onclick="closeD()" aria-label="Close">✕</button>${anon()?"":`<span class="tag">${L(f.tag)}</span>`}<h3>${title(f)}</h3>${anon()?"":`<p>${L(f.mgr)} · ${veh(f)}</p>`}</div>
+  drawer.innerHTML=`<div class="d-head"><button class="close" onclick="closeD()" aria-label="Close">✕</button>${FundStore.isFeatured(f.id)?`<span class="pick-wrap">${PICK_STAR}<em>${t("pickLabel")}</em></span>`:""}${anon()?"":`<span class="tag">${L(f.tag)}</span>`}<h3>${title(f)}</h3>${anon()?"":`<p>${L(f.mgr)} · ${veh(f)}</p>`}</div>
   <div class="d-body">
     <h4>${t("overview")}</h4><p>${R(f,L(f.strategy))}</p>
     <h4>${t("facts")}</h4>
     <div class="facts">
       <div><span>${t("inception")}</span><b>${incShown(f)}</b></div><div><span>${t("aum")}</span><b>${aumText?R(f,aumText):f.aum!=null?money(f.aum):"—"}</b></div>
       <div><span>${t("vehicle")}</span><b>${veh(f)}</b></div><div><span>${t("dealing")}</span><b>${liqTxt(f)}</b></div>
+      ${LX(f.minInit)?`<div class="wide"><span>${t("minInit")}</span><b>${R(f,LX(f.minInit))}</b></div>`:""}
     </div>
     ${ddBlock}
     ${liqBlock}
@@ -3435,6 +3585,7 @@ function openEdit(id) {
   ef("efStrategy").value = plain(L(f.strategy));
   ef("efLiq").value = liqShown;
   ef("efLiqFull").value = f.liqFull ? plain(L(f.liqFull)) : "";
+  ef("efMinInit").value = plain(LX(f.minInit));
   ef("efReturns").value = [...(f.hist || []), ...f.perf].map(returnLine).join("\n");
   ef("efNotes").value = notesOf(f).map(plain).join("\n");
   ef("efVint").value = (f.vintages || []).map(vintLine).join("\n");
@@ -3538,6 +3689,7 @@ editForm.addEventListener("submit", e => {
   setText("strategy", escLines(lines(ef("efStrategy").value)));
   if (f.liq || val("efLiq") !== editing.liqShown) setText("liq", esc(val("efLiq")) || "—");   // keep the translated default unless it was changed
   optional("liqFull", escLines(lines(ef("efLiqFull").value)), true);
+  optional("minInit", esc(val("efMinInit")), true);
   // The card shows the latest 15 periods; older years appear in View Fund only. A fund with `cardFrom` (a year) keeps
   // everything before that year off the card: those rows are a predecessor or composite record, not the fund's own.
   const own = f.cardFrom ? all.filter(p => p[0] >= f.cardFrom) : all;
@@ -3892,7 +4044,8 @@ ghInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDef
 /* ---------- Mock portfolio (admins only) ----------
    Admins pick funds from the cards and plan a commitment to each: a total amount to call, how many calls a year
    (spaced equally, so 4 a year means one call every three months), over how many years, and the month of the first
-   call. The holdings live in the shared data (FundStore.mock()); nothing about the results is stored.
+   call. Calls are equal unless the admin types a percentage for each one (the "Call split" editor under a row).
+   The holdings live in the shared data (FundStore.mock()); nothing about the results is stored.
 
    The first call can be any month, past or future: a past one uses the fund's historical returns. Results are worked out every time the page draws, from each fund's own
    returns (its monthly or quarterly table and its yearly figures), so updating a fund's information is all it takes:
@@ -3946,12 +4099,15 @@ const MockCalc = (() => {
     const S = h.start ? idx(h.start) : nowIdx(today) + 1, T = nowIdx(today);
     const step = 12 / h.perYear, n = h.perYear * h.years, each = h.amount / n;
     const calls = Array.from({ length: n }, (_, k) => S + k * step);
+    // the size of each call: equal, or the admin's own percentages (scaled so they always add up to the total)
+    const custom = Array.isArray(h.pct) && h.pct.length === n, tot = custom ? h.pct.reduce((a, v) => a + v, 0) : 0;
+    const sizes = custom && tot > 0 ? h.pct.map(v => h.amount * v / tot) : calls.map(() => each);
     const P = periods(f), owner = new Map();
     P.forEach(p => { for (let m = p.a; m <= p.e; m++) owner.set(m, p); });
     let called = 0, worth = 0, shown = 0, through = null;
     const series = [];
     for (let m = S; m <= T; m++) {
-      const c = calls.filter(x => x === m).length * each;
+      const c = calls.reduce((a, x, k) => x === m ? a + sizes[k] : a, 0);
       called += c; worth += c; shown += c;
       const p = owner.get(m);
       if (p) {
@@ -3960,9 +4116,9 @@ const MockCalc = (() => {
       }
       series.push({ m, called, value: shown });
     }
-    const next = calls.find(x => x > T);
+    const next = calls.find((x, k) => x > T && sizes[k] > 0);
     return {
-      start: S, each, calls, called, uncalled: h.amount - called, value: shown, gain: shown - called,
+      start: S, each, calls, sizes, custom: custom && tot > 0, called, uncalled: h.amount - called, value: shown, gain: shown - called,
       ret: called > 0 ? (shown / called - 1) * 100 : null, through, next: next == null ? null : next,
       hasData: P.length > 0, series
     };
@@ -4005,6 +4161,24 @@ function mockChart(rows) {
     </svg></figure>`;
 }
 
+/* the call-split editor: which rows have it open, and percentages typed but not yet adding up to 100 (kept until they do) */
+const mkOpen = new Set(), mkDraft = {};
+const mkRound = v => Math.round(v * 100) / 100;
+const mkEqual = n => { const a = Array(n).fill(mkRound(100 / n)); a[n - 1] = mkRound(100 - a[0] * (n - 1)); return a; };
+function mockSplit(h, r, cols) {
+  const n = r.calls.length, pct = mkDraft[h.id] || h.pct || mkEqual(n);
+  const sum = pct.reduce((a, v) => a + v, 0), ok = Math.abs(sum - 100) <= 0.05;
+  return `<tr class="mk-split" data-mk="${h.id}"><td colspan="${cols}"><div class="mk-split-in">
+    <div class="mk-split-head"><b>${t("mkSplitTitle")}</b><span>${t("mkSplitHelp")}</span></div>
+    <div class="mk-split-grid">${r.calls.map((m, k) => `<label><span>${k + 1} · ${mkMonth(m)}</span>
+      <span class="mk-pct"><input type="number" name="pct" data-k="${k}" min="0" max="100" step="0.01" value="${mkRound(pct[k])}" aria-label="${mkMonth(m)}"><i>%</i></span>
+      <small>${mkMoney(h.amount * pct[k] / (ok ? sum : 100))}</small></label>`).join("")}</div>
+    <div class="mk-split-foot"><span class="mk-total${ok ? "" : " bad"}">${t("mkSplitTotal")(mkRound(sum).toFixed(2))}${ok ? "" : " · " + t("mkSplitBad")}</span>
+      ${ok ? "" : `<button type="button" class="btn sm solid" data-mkscale="${h.id}">${t("mkSplitScale")}</button>`}
+      <button type="button" class="btn sm ghost" data-mkeq="${h.id}"${!mkDraft[h.id] && !h.pct ? " disabled" : ""}>${t("mkSplitEqual")}</button></div>
+  </div></td></tr>`;
+}
+
 function renderMock() {
   const admin = Auth.isAdmin();
   mockSec.hidden = !admin; if (mockNav) mockNav.hidden = !admin;
@@ -4024,6 +4198,8 @@ function renderMock() {
     total.push({ m, called: c, value: v });
   }
   const opt = (list, cur, label) => list.map(v => `<option value="${v}"${v === cur ? " selected" : ""}>${label(v)}</option>`).join("");
+  // what is on screen now, so the redraw can stay where the admin was and show what moved
+  const was = mockSnap(body), wasLang = mockSnap.lang; mockSnap.lang = lang;
   body.innerHTML = `
     <div class="mk-kpis">
       <div><span>${t("mkCommit")}</span><b>${mkMoney(commit)}</b></div>
@@ -4034,11 +4210,11 @@ function renderMock() {
     ${mockChart(total)}
     <div class="mk-scroll" tabindex="0" aria-label="${t("mkTitle")}"><table class="mk-tbl">
       <tr><th>${t("mkFund")}</th><th>${t("mkCalled")}</th><th>${t("mkValue")}</th><th>${t("mkGain")}</th><th>${t("mkRet")}</th><th>${t("mkThrough")}</th>
-        <th class="mk-set">${t("mkAmount")}</th><th>${t("mkPerYear")}</th><th>${t("mkYears")}</th><th>${t("mkStart")}</th><th></th></tr>
+        <th class="mk-set">${t("mkAmount")}</th><th>${t("mkPerYear")}</th><th>${t("mkYears")}</th><th>${t("mkStart")}</th><th>${t("mkSplit")}</th><th></th></tr>
       ${rows.map(({ h, f, r }) => {
         const lastCall = r.calls.at(-1), status = !r.hasData ? t("mkNoData") : r.through == null ? t("mkWaiting") : mkMonth(r.through);
         return `<tr data-mk="${f.id}">
-          <td class="mk-name"><b>${f.name}</b><small>${t("mkPlan")(r.calls.length, mkMoney(r.each), 12 / h.perYear, mkMonth(r.start), mkMonth(lastCall))}${
+          <td class="mk-name"><b>${f.name}</b><small>${r.custom ? t("mkPlanC")(r.calls.length, 12 / h.perYear, mkMonth(r.start), mkMonth(lastCall)) : t("mkPlan")(r.calls.length, mkMoney(r.each), 12 / h.perYear, mkMonth(r.start), mkMonth(lastCall))}${
             r.next != null ? " · " + t("mkNext")(mkMonth(r.next)) : r.calls.length && lastCall <= last ? " · " + t("mkDone") : ""}</small></td>
           <td>${mkMoney(r.called)}</td><td>${mkMoney(r.value)}</td>
           <td class="${mkCls(r.gain)}">${mkSigned(r.gain)}</td><td class="${mkCls(r.ret || 0)}">${mkPct(r.ret)}</td>
@@ -4047,11 +4223,52 @@ function renderMock() {
           <td><select name="perYear" aria-label="${t("mkPerYear")}">${opt(FundStore.MOCK_PER_YEAR, h.perYear, v => t("mkFreq")[v])}</select></td>
           <td><select name="years" aria-label="${t("mkYears")}">${opt([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], h.years, v => t("mkYearsN")(v))}</select></td>
           <td><input type="month" name="start" min="${minStart}" max="${maxStart}" value="${MockCalc.str(r.start)}" aria-label="${t("mkStart")}"></td>
+          <td><button class="mk-splitbtn${mkOpen.has(f.id) ? " on" : ""}${r.custom || mkDraft[f.id] ? " custom" : ""}" type="button" data-mksplit="${f.id}" aria-expanded="${mkOpen.has(f.id)}">${t(r.custom || mkDraft[f.id] ? "mkSplitCustom" : "mkSplitEven")}<i></i></button></td>
           <td><button class="mk-del" type="button" data-mkdel="${f.id}" title="${t("mkRemove")}" aria-label="${t("mkRemove")}">✕</button></td>
-        </tr>`;
+        </tr>${mkOpen.has(f.id) ? mockSplit(h, r, 12) : ""}`;
       }).join("")}
     </table></div>
     <p class="mk-note">${t("mkNote")}</p>`;
+  const sc = body.querySelector(".mk-scroll");                 // the editor stays as wide as the visible part of the table
+  if (sc) sc.style.setProperty("--mkw", sc.clientWidth + "px");
+  if (!was) return;
+  if (sc) sc.scrollLeft = was.left;                            // the table stays scrolled where it was
+  if (wasLang !== lang) return;                                // a change of language rewrites everything: nothing to point out
+  const now = mockSnap(body);
+  now.cells.forEach((el, key) => { if (was.text.has(key) && was.text.get(key) !== el.textContent) el.classList.add("mk-upd"); });
+  body.querySelectorAll(".mk-split").forEach(r => { if (!was.open.has(r.dataset.mk)) r.classList.add("mk-in"); });
+  const fig = body.querySelector(".mk-chart");
+  if (fig && was.chart && was.chart !== now.chart) fig.classList.add("mk-upd");
+}
+/** The figures on screen, by place (KPI, or fund row and column), with the table's sideways scroll, the open editors
+    and the chart's lines. Taken before and after a redraw. */
+function mockSnap(body) {
+  const sc = body.querySelector(".mk-scroll");
+  if (!sc) return null;
+  const cells = new Map();
+  body.querySelectorAll(".mk-kpis > div").forEach((d, i) => d.querySelectorAll("b,small").forEach(el => cells.set(`k${i}${el.tagName}`, el)));
+  body.querySelectorAll("tr[data-mk]:not(.mk-split)").forEach(tr => [...tr.cells].forEach((td, i) => {
+    if (i === 0) { const sm = td.querySelector("small"); if (sm) cells.set(`${tr.dataset.mk}|plan`, sm); }
+    else if (!td.querySelector("input,select,button")) cells.set(`${tr.dataset.mk}|${i}`, td);
+  }));
+  body.querySelectorAll(".mk-split").forEach(tr => tr.querySelectorAll("label small,.mk-total").forEach((el, i) => cells.set(`${tr.dataset.mk}|s${i}`, el)));
+  return {
+    left: sc.scrollLeft, cells, text: new Map([...cells].map(([k, el]) => [k, el.textContent])),
+    open: new Set([...body.querySelectorAll(".mk-split")].map(r => r.dataset.mk)),
+    chart: [...body.querySelectorAll(".mk-chart path")].map(x => x.getAttribute("d")).join("|")
+  };
+}
+/** Redraws after an edit and puts the cursor back where it was (the redraw replaces every input). */
+function mockRedraw() {
+  setTimeout(() => {
+    const a = document.activeElement, row = a && a.closest && a.closest("[data-mk]");
+    const key = row && a.name ? [row.dataset.mk, row.classList.contains("mk-split"), a.name, a.dataset.k] : null;
+    renderMock();
+    if (!key) return;
+    const again = [...mockSec.querySelectorAll(`[data-mk="${key[0]}"]`)].find(x => x.classList.contains("mk-split") === key[1]);
+    const el = again && again.querySelector(`[name="${key[2]}"]${key[3] != null ? `[data-k="${key[3]}"]` : ""}`);
+    if (el) { el.focus({ preventScroll: true }); if (el.select && el.type === "number") el.select(); }
+  });
 }
 
 /* editing a holding: every change is saved and the section redrawn */
@@ -4060,6 +4277,13 @@ mockSec.addEventListener("change", e => {
   if (!row || !Auth.isAdmin()) return;
   const id = row.dataset.mk, el = e.target;
   if (needToken()) { renderMock(); return; }
+  if (el.name === "pct") {                                     // one percentage of the call split
+    const pct = [...row.querySelectorAll('[name="pct"]')].map(i => { const v = Number(i.value); return v >= 0 && v <= 100 ? mkRound(v) : 0; });
+    if (Math.abs(pct.reduce((a, v) => a + v, 0) - 100) <= 0.05) { delete mkDraft[id]; FundStore.updateMock(id, { pct }); }
+    else mkDraft[id] = pct;                                    // not 100 yet: kept on screen, the plan itself is unchanged
+    mockRedraw(); return;
+  }
+  if (el.name === "perYear" || el.name === "years") delete mkDraft[id];   // a different number of calls: the split starts again as equal
   if (el.name === "amount") { const v = Number(el.value); if (!(v > 0)) { renderMock(); return; } FundStore.updateMock(id, { amount: v }); }
   if (el.name === "perYear") FundStore.updateMock(id, { perYear: Number(el.value) });
   if (el.name === "years") FundStore.updateMock(id, { years: Number(el.value) });
@@ -4067,11 +4291,24 @@ mockSec.addEventListener("change", e => {
     if (!/^\d{4}-\d{2}$/.test(el.value) || el.value < el.min || el.value > el.max) { renderMock(); return; }   // any month from 1990 to 2099
     FundStore.updateMock(id, { start: el.value });
   }
-  renderMock();
+  mockRedraw();
 });
 mockSec.addEventListener("click", e => {
   const del = e.target.closest("[data-mkdel]");
-  if (del) toggleMock(del.dataset.mkdel);
+  if (del) { mkOpen.delete(del.dataset.mkdel); delete mkDraft[del.dataset.mkdel]; toggleMock(del.dataset.mkdel); return; }
+  const sp = e.target.closest("[data-mksplit]");
+  if (sp) { const id = sp.dataset.mksplit; mkOpen.has(id) ? mkOpen.delete(id) : mkOpen.add(id); renderMock(); return; }
+  if (!Auth.isAdmin()) return;
+  const eq = e.target.closest("[data-mkeq]"), scale = e.target.closest("[data-mkscale]");
+  if ((eq || scale) && needToken()) return;
+  if (eq) { delete mkDraft[eq.dataset.mkeq]; FundStore.updateMock(eq.dataset.mkeq, { pct: null }); renderMock(); }
+  if (scale) {                                                 // stretch or shrink what was typed so it adds up to 100
+    const id = scale.dataset.mkscale, d = mkDraft[id] || [], sum = d.reduce((a, v) => a + v, 0);
+    if (!(sum > 0)) return;
+    const pct = d.map(v => mkRound(v * 100 / sum)), last = pct.reduce((b, v, i) => v > 0 ? i : b, 0);
+    pct[last] = mkRound(pct[last] + 100 - pct.reduce((a, v) => a + v, 0));
+    delete mkDraft[id]; FundStore.updateMock(id, { pct }); renderMock();
+  }
 });
 </script>
 <script>
